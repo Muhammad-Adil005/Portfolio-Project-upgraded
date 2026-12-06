@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05040B" />
+    <meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07070C" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved (or system) theme before first paint, so there is no flash. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <title>Muhammad Adil — Senior Flutter Developer | Full-Stack Developer | Software Engineer</title>
     <link rel="canonical" href="https://muhammad-adil-portfolio.netlify.app/" />
     <meta
@@ -44,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap"
       rel="stylesheet"
     />
 

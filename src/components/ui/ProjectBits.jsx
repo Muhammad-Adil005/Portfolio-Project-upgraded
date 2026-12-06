@@ -9,8 +9,8 @@ export function CategoryBadge({ project, className = '' }) {
     <span
       className={`eyebrow inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 !text-[0.6rem] ${
         personalProduct
-          ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
-          : 'border-sky-400/30 bg-sky-400/10 text-sky-300'
+          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+          : 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300'
       } ${className}`}
     >
       <span
@@ -24,7 +24,7 @@ export function CategoryBadge({ project, className = '' }) {
 
 export function StoreLinks({ links, size = 'sm' }) {
   const pad = size === 'sm' ? 'px-3.5 py-2 text-[0.72rem]' : 'px-5 py-3 text-sm';
-  const base = `inline-flex items-center gap-2 rounded-full font-bold transition-all duration-300 ${pad}`;
+  const base = `inline-flex items-center gap-2 rounded-full font-semibold transition-all duration-300 ${pad}`;
   return (
     <>
       {links.play && (
@@ -32,7 +32,7 @@ export function StoreLinks({ links, size = 'sm' }) {
           href={links.play}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${base} bg-white text-ink-950 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(255,255,255,0.6)]`}
+          className={`${base} bg-fg text-canvas hover:-translate-y-0.5 hover:shadow-lift`}
         >
           <SiGoogleplay className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Google Play
         </a>
@@ -42,7 +42,7 @@ export function StoreLinks({ links, size = 'sm' }) {
           href={links.appstore}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${base} bg-white text-ink-950 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(255,255,255,0.6)]`}
+          className={`${base} bg-fg text-canvas hover:-translate-y-0.5 hover:shadow-lift`}
         >
           <SiAppstore className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" /> App Store
         </a>
@@ -52,7 +52,7 @@ export function StoreLinks({ links, size = 'sm' }) {
           href={links.live}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${base} border border-white/15 text-white hover:border-white/40 hover:bg-white/10`}
+          className={`${base} border border-fg/15 text-fg hover:border-fg/40 hover:bg-fg/[0.06]`}
         >
           Live <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
@@ -62,7 +62,7 @@ export function StoreLinks({ links, size = 'sm' }) {
           href={links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${base} border border-white/15 text-white hover:border-white/40 hover:bg-white/10`}
+          className={`${base} border border-fg/15 text-fg hover:border-fg/40 hover:bg-fg/[0.06]`}
         >
           <FiGithub className="h-3.5 w-3.5" aria-hidden="true" /> GitHub
         </a>

@@ -3,20 +3,33 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EASE_SOFT } from '../../utils/motion';
 
 /**
- * A brief, skippable curtain reveal on first load. Kept short (~1.1s)
- * on purpose — this is a portfolio meant to convert busy hiring
- * managers, not a design-award splash screen. Reduced-motion users
- * never see it.
+ * Short intro (~1.2s): a counter runs to 100 under the wordmark, then the
+ * curtain lifts with a curved bottom edge. Theme-aware, skipped for
+ * reduced-motion users.
  */
 export default function Preloader() {
   const reduce = useReducedMotion();
   const [done, setDone] = useState(reduce);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce) return undefined;
     document.body.style.overflow = 'hidden';
-    const t = setTimeout(() => setDone(true), 900);
-    return () => clearTimeout(t);
+    const start = performance.now();
+    let raf;
+    const tick = (t) => {
+      const p = Math.min((t - start) / 1000, 1);
+      setCount(Math.round((1 - Math.pow(1 - p, 3)) * 100));
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else setTimeout(() => setDone(true), 150);
+    };
+    raf = requestAnimationFrame(tick);
+    // never hold the page hostage, even if frames are throttled
+    const failsafe = setTimeout(() => setDone(true), 2200);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(failsafe);
+    };
   }, [reduce]);
 
   useEffect(() => {
@@ -29,26 +42,28 @@ export default function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.7, ease: EASE_SOFT }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink-950"
+          exit={{ y: '-100%', borderBottomLeftRadius: '50% 12%', borderBottomRightRadius: '50% 12%' }}
+          transition={{ duration: 0.85, ease: EASE_SOFT }}
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-canvas"
         >
-          <div className="flex flex-col items-center gap-4">
-            <motion.span
-              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.6, ease: EASE_SOFT }}
-              className="display text-2xl text-white sm:text-3xl"
-            >
-              Adil<span className="text-gradient-neon">.dev</span>
-            </motion.span>
-
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.75, ease: EASE_SOFT }}
-              className="h-px w-24 origin-left bg-gradient-to-r from-brand-violet via-brand-fuchsia to-brand-orange sm:w-32"
-            />
+          <div className="flex flex-col items-center gap-5">
+            <div className="overflow-hidden">
+              <motion.span
+                initial={{ y: '110%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.7, ease: EASE_SOFT }}
+                className="display block text-3xl text-fg sm:text-4xl"
+              >
+                Adil<span className="text-gradient">.dev</span>
+              </motion.span>
+            </div>
+            <div className="relative h-px w-40 overflow-hidden bg-fg/10">
+              <div
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-brand-violet via-brand-fuchsia to-brand-orange"
+                style={{ width: `${count}%` }}
+              />
+            </div>
+            <span className="text-xs font-medium tabular-nums tracking-[0.2em] text-fg/45">{String(count).padStart(3, '0')}</span>
           </div>
         </motion.div>
       )}

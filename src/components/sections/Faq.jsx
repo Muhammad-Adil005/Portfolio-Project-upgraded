@@ -10,16 +10,16 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="relative bg-white py-16 sm:py-24">
+    <section id="faq" className="relative bg-canvas py-16 sm:py-24">
       <div className="container-tight">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(155deg,#1B0F33_0%,#12092A_45%,#0A0617_100%)] px-5 py-14 sm:rounded-[2.75rem] sm:px-10 sm:py-16 lg:px-14">
+        <div className="relative overflow-hidden rounded-[2rem] border border-fg/[0.08] bg-surface shadow-lift dark:shadow-none px-5 py-14 sm:rounded-[2.75rem] sm:px-10 sm:py-16 lg:px-14">
           <div
             aria-hidden="true"
-            className="absolute -left-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.35),transparent_65%)] blur-2xl"
+            className="absolute -left-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.18),transparent_65%)] blur-2xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-28 -right-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.28),transparent_65%)] blur-2xl"
+            className="absolute -bottom-28 -right-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.14),transparent_65%)] blur-2xl"
           />
           <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
 
@@ -27,7 +27,6 @@ export default function Faq() {
             {/* left rail */}
             <div>
               <SectionHeading
-                dark
                 className="mb-8"
                 eyebrow="Frequently Asked"
                 title={[
@@ -55,8 +54,8 @@ export default function Faq() {
                     className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-fuchsia/40"
                   />
                   <div>
-                    <div className="display text-sm text-white">Still have a question?</div>
-                    <div className="text-xs text-white/45">{personal.responseTime}</div>
+                    <div className="display text-sm text-fg">Still have a question?</div>
+                    <div className="text-xs text-fg/45">{personal.responseTime}</div>
                   </div>
                 </div>
                 <Magnetic strength={0.18} className="mt-4 w-full">
@@ -83,8 +82,8 @@ export default function Faq() {
                     variants={fadeUp(0, 20)}
                     className={`overflow-hidden rounded-2xl border transition-colors duration-400 ${
                       isOpen
-                        ? 'border-brand-fuchsia/35 bg-white/[0.075]'
-                        : 'border-white/[0.09] bg-white/[0.035] hover:border-white/20'
+                        ? 'border-brand-fuchsia/35 bg-fg/[0.075]'
+                        : 'border-fg/[0.09] bg-fg/[0.035] hover:border-fg/20'
                     }`}
                   >
                     <button
@@ -92,7 +91,7 @@ export default function Faq() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
                     >
-                      <span className="display text-[0.92rem] text-white sm:text-[1rem]">
+                      <span className="text-[0.95rem] font-semibold text-fg sm:text-[1.02rem]">
                         {item.q}
                       </span>
                       <motion.span
@@ -101,7 +100,7 @@ export default function Faq() {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                           isOpen
                             ? 'bg-gradient-to-br from-brand-purple to-brand-orange text-white'
-                            : 'border border-white/15 text-white/60'
+                            : 'border border-fg/15 text-fg/60'
                         }`}
                       >
                         <FiPlus className="h-4 w-4" aria-hidden="true" />
@@ -116,7 +115,7 @@ export default function Faq() {
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                         >
-                          <p className="px-5 pb-5 text-[0.9rem] leading-relaxed text-white/55 sm:px-6 sm:pb-6">
+                          <p className="px-5 pb-5 text-[0.9rem] leading-relaxed text-fg/55 sm:px-6 sm:pb-6">
                             {item.a}
                           </p>
                         </motion.div>

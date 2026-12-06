@@ -21,7 +21,7 @@ const HASH_PREFIX = '#project/';
 function PhoneFan({ project }) {
   const [left, center, right] = project.shots;
   const phone =
-    'absolute bottom-0 w-[30%] max-w-[9.5rem] overflow-hidden rounded-[1.1rem] border-[3px] border-black/80 bg-black shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-white/10 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]';
+    'absolute bottom-0 w-[30%] max-w-[9.5rem] overflow-hidden rounded-[1.1rem] border-[3px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(10,5,30,0.6)] ring-1 ring-fg/10 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]';
   return (
     <div className="absolute inset-x-0 bottom-[-12%] top-[12%]">
       {[
@@ -55,7 +55,7 @@ function Blueprint({ project }) {
         className="absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px)',
+            'linear-gradient(to right, rgb(var(--grid) / .07) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--grid) / .07) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent)',
           WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent)',
@@ -63,7 +63,7 @@ function Blueprint({ project }) {
       />
       <span
         aria-hidden="true"
-        className="display relative select-none text-[5.5rem] leading-none text-white/[0.92] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 sm:text-[6.5rem]"
+        className="display relative select-none text-[5.5rem] leading-none text-fg/90 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 sm:text-[6.5rem]"
         style={{ textShadow: `0 10px 60px ${project.accent}` }}
       >
         {project.monogram}
@@ -75,7 +75,7 @@ function Blueprint({ project }) {
             return (
               <li
                 key={m}
-                className={`absolute ${pos} max-w-[46%] truncate rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[0.66rem] font-semibold text-white/80 backdrop-blur-md transition-transform duration-700 group-hover:-translate-y-1`}
+                className={`absolute ${pos} max-w-[46%] truncate rounded-full border border-fg/10 bg-surface/80 px-3 py-1.5 text-[0.68rem] font-medium text-fg/75 shadow-sm backdrop-blur-md transition-transform duration-700 group-hover:-translate-y-1`}
                 style={{ transitionDelay: `${i * 60}ms` }}
               >
                 {m}
@@ -106,7 +106,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.55, ease: EASE }}
       onMouseMove={onMove}
-      className={`spotlight-card group relative flex flex-col overflow-hidden ${wide ? "md:col-span-2 lg:grid lg:grid-cols-[1.2fr_1fr]" : ""} rounded-[1.75rem] border border-white/[0.09] bg-white/[0.035] transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]`}
+      className={`spotlight-card group relative flex flex-col overflow-hidden ${wide ? "md:col-span-2 lg:grid lg:grid-cols-[1.2fr_1fr]" : ""} border-beam rounded-[1.75rem] border border-fg/[0.08] bg-surface shadow-lift transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-lift-lg dark:shadow-none`}
       style={{ '--accent': project.accent }}
     >
       {/* visual */}
@@ -116,11 +116,11 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
         aria-label={`Open the ${project.title} case study`}
         className={`relative block aspect-[16/10] w-full overflow-hidden text-left ${wide ? "lg:aspect-auto lg:h-full lg:min-h-[26rem]" : ""}`}
         style={{
-          backgroundImage: `radial-gradient(120% 90% at 50% 0%, ${project.accent}55, transparent 60%), radial-gradient(80% 80% at 100% 100%, ${project.accent2}33, transparent 60%), linear-gradient(180deg, #0F0C1D, #0A0814)`,
+          backgroundImage: `radial-gradient(120% 90% at 50% 0%, ${project.accent}40, transparent 62%), radial-gradient(80% 80% at 100% 100%, ${project.accent2}2a, transparent 60%), linear-gradient(180deg, rgb(var(--sunk)), rgb(var(--sunk)))`,
         }}
       >
         {project.shots ? <PhoneFan project={project} /> : <Blueprint project={project} />}
-        <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white/80 opacity-0 backdrop-blur-md transition-all duration-500 group-hover:opacity-100">
+        <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-fg/10 bg-surface/80 text-fg/80 opacity-0 backdrop-blur-md transition-all duration-500 group-hover:opacity-100">
           <FiMaximize2 className="h-4 w-4" aria-hidden="true" />
         </span>
         <span className="absolute left-4 top-4">
@@ -138,37 +138,37 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
               loading="lazy"
               width="48"
               height="48"
-              className="h-12 w-12 shrink-0 rounded-[0.9rem] ring-1 ring-white/10"
+              className="h-12 w-12 shrink-0 rounded-[0.9rem] ring-1 ring-fg/10"
             />
           ) : (
             <span
               aria-hidden="true"
-              className="display flex h-12 w-12 shrink-0 items-center justify-center rounded-[0.9rem] text-sm text-white ring-1 ring-white/10"
+              className="display flex h-12 w-12 shrink-0 items-center justify-center rounded-[0.9rem] text-sm text-white ring-1 ring-fg/10"
               style={{ backgroundImage: `linear-gradient(140deg, ${project.accent}, ${project.accent2})` }}
             >
               {project.monogram}
             </span>
           )}
           <div className="min-w-0">
-            <h3 className="display text-[1.35rem] leading-tight text-white sm:text-[1.5rem]">
+            <h3 className="display text-[1.4rem] leading-tight text-fg sm:text-[1.55rem]">
               {project.title}
             </h3>
-            <p className="mt-0.5 text-[0.82rem] font-medium text-white/50">{project.kicker}</p>
+            <p className="mt-0.5 text-[0.82rem] font-medium text-fg/50">{project.kicker}</p>
           </div>
         </div>
 
         {project.client && (
-          <p className="eyebrow mt-4 !text-[0.62rem] text-white/35">{project.client}</p>
+          <p className="eyebrow mt-4 !text-[0.62rem] text-fg/35">{project.client}</p>
         )}
 
-        <p className="mt-3 text-[0.92rem] leading-relaxed text-white/60">{project.summary}</p>
+        <p className="mt-3 text-[0.92rem] leading-relaxed text-fg/60">{project.summary}</p>
 
         {project.tech.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
             {project.tech.map((t) => (
               <li
                 key={t}
-                className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[0.68rem] font-medium text-white/65"
+                className="rounded-full border border-fg/10 bg-fg/[0.03] px-2.5 py-1 text-[0.7rem] font-medium text-fg/65"
               >
                 {t}
               </li>
@@ -181,7 +181,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
           <button
             type="button"
             onClick={() => onOpen(project.slug)}
-            className="group/cs inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-[0.72rem] font-bold text-white transition-all duration-300 hover:border-[color:var(--accent)] hover:bg-white/[0.06]"
+            className="group/cs inline-flex items-center gap-1.5 rounded-full border border-fg/15 px-3.5 py-2 text-[0.74rem] font-semibold text-fg transition-all duration-300 hover:border-[color:var(--accent)] hover:bg-fg/[0.06]"
           >
             Case study
             <FiArrowUpRight
@@ -190,7 +190,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
             />
           </button>
           {project.access && !Object.keys(project.links).length && (
-            <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-white/35">
+            <span className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-fg/35">
               <FiLock className="h-3 w-3" aria-hidden="true" /> Private
             </span>
           )}
@@ -251,19 +251,18 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative isolate overflow-hidden rounded-[2rem] bg-ink-950 py-20 sm:rounded-[3rem] sm:py-28"
+      className="relative isolate overflow-hidden bg-canvas-alt py-24 sm:py-32"
     >
       {/* ambient background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-brand-violet/20 blur-[120px] animate-pulse-soft" />
-        <div className="absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-orange/[0.14] blur-[120px] animate-pulse-soft [animation-delay:2s]" />
+        <div className="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-brand-violet/[0.12] blur-[120px] dark:bg-brand-violet/20 animate-pulse-soft" />
+        <div className="absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-orange/[0.08] blur-[120px] dark:bg-brand-orange/[0.14] animate-pulse-soft [animation-delay:2s]" />
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
       </div>
 
       <div className="container-tight">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            dark
             className="!mb-0"
             eyebrow="Selected Work"
             title={[
@@ -282,7 +281,7 @@ export default function Projects() {
             viewport={viewport}
             role="tablist"
             aria-label="Filter projects"
-            className="relative flex w-full shrink-0 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-xl sm:w-auto"
+            className="relative flex w-full shrink-0 gap-1 rounded-full border border-fg/10 bg-surface/80 p-1 shadow-sm backdrop-blur-xl sm:w-auto"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -293,20 +292,20 @@ export default function Projects() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`relative flex-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.75rem] font-bold transition-colors duration-300 sm:flex-none sm:px-4 sm:text-[0.8rem] ${
-                    active ? 'text-ink-950' : 'text-white/55 hover:text-white'
+                  className={`relative flex-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.75rem] font-semibold transition-colors duration-300 sm:flex-none sm:px-4 sm:text-[0.8rem] ${
+                    active ? 'text-canvas' : 'text-fg/55 hover:text-fg'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="project-filter"
-                      className="absolute inset-0 rounded-full bg-white"
+                      className="absolute inset-0 rounded-full bg-fg"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
                   <span className="relative">
                     {f.label}
-                    <span className={`ml-1.5 hidden font-mono text-[0.65rem] min-[380px]:inline ${active ? 'text-ink-950/50' : 'text-white/30'}`}>
+                    <span className={`ml-1.5 hidden text-[0.68rem] min-[380px]:inline ${active ? 'text-canvas/60' : 'text-fg/35'}`}>
                       {counts[f.id]}
                     </span>
                   </span>
@@ -339,10 +338,10 @@ export default function Projects() {
             className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <motion.p variants={fadeUp()} className="eyebrow text-brand-coral">
+              <motion.p variants={fadeUp()} className="eyebrow text-gradient">
                 Open source
               </motion.p>
-              <motion.h3 variants={fadeUp()} className="display mt-3 text-[1.75rem] leading-tight text-white sm:text-[2.1rem]">
+              <motion.h3 variants={fadeUp()} className="display mt-3 text-[1.9rem] leading-tight text-fg sm:text-[2.3rem]">
                 More from my GitHub
               </motion.h3>
             </div>
@@ -370,23 +369,23 @@ export default function Projects() {
                   href={r.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition-all duration-400 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.06]"
+                  className="border-beam group relative flex h-full flex-col rounded-2xl border border-fg/[0.08] bg-surface p-5 transition-all duration-400 hover:-translate-y-1.5 hover:shadow-lift"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-white/70">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-fg/10 bg-fg/[0.05] text-fg/70">
                       <FiGithub className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <FiArrowUpRight
-                      className="h-4 w-4 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
+                      className="h-4 w-4 text-fg/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
                       aria-hidden="true"
                     />
                   </div>
-                  <h4 className="display mt-4 text-[1.05rem] text-white">{r.title}</h4>
-                  <p className="eyebrow mt-1 !text-[0.6rem] text-white/35">{r.kicker}</p>
-                  <p className="mt-3 text-[0.85rem] leading-relaxed text-white/55">{r.description}</p>
+                  <h4 className="display mt-4 text-[1.1rem] text-fg">{r.title}</h4>
+                  <p className="eyebrow mt-1 !text-[0.6rem] text-fg/35">{r.kicker}</p>
+                  <p className="mt-3 text-[0.85rem] leading-relaxed text-fg/55">{r.description}</p>
                   <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
                     {r.tech.map((t) => (
-                      <li key={t} className="font-mono text-[0.66rem] text-white/40">
+                      <li key={t} className="text-[0.7rem] font-medium text-fg/40">
                         #{t.replace(/\s+/g, '')}
                       </li>
                     ))}

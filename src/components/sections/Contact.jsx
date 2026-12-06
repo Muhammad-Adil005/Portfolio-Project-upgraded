@@ -100,12 +100,12 @@ export default function Contact() {
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const inputClass =
-    'w-full rounded-xl border border-white/10 bg-white/[0.045] px-4 py-3.5 text-sm text-white placeholder:text-white/25 transition-all duration-300 focus:border-brand-fuchsia/60 focus:bg-white/[0.08]';
+    'w-full rounded-xl border border-fg/10 bg-fg/[0.045] px-4 py-3.5 text-sm text-fg placeholder:text-fg/35 transition-all duration-300 focus:border-brand-fuchsia/60 focus:bg-fg/[0.08]';
   const labelClass =
-    'mb-2 block text-[0.66rem] font-bold uppercase tracking-[0.16em] text-white/40';
+    'mb-2 block text-[0.66rem] font-bold uppercase tracking-[0.16em] text-fg/40';
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-ink-950 pb-14 pt-20 sm:pb-20 sm:pt-28">
+    <section id="contact" className="relative overflow-hidden bg-canvas-alt pb-14 pt-20 sm:pb-20 sm:pt-28">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(217,70,239,0.22),transparent_70%)]"
@@ -115,7 +115,6 @@ export default function Contact() {
 
       <div className="container-tight relative">
         <SectionHeading
-          dark
           center
           eyebrow="Contact"
           title={[
@@ -142,7 +141,7 @@ export default function Contact() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="group glass-dark flex items-center gap-4 rounded-2xl p-5 transition-all duration-400 hover:-translate-y-1 hover:border-brand-fuchsia/40 hover:bg-white/[0.09]"
+                className="group glass-dark flex items-center gap-4 rounded-2xl p-5 transition-all duration-400 hover:-translate-y-1 hover:border-brand-fuchsia/40 hover:bg-fg/[0.09]"
               >
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${color} text-white shadow-lg transition-transform duration-400 group-hover:scale-110`}
@@ -150,11 +149,11 @@ export default function Contact() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="display text-[0.9rem] text-white">{label}</div>
-                  <div className="truncate text-xs text-white/40">{value}</div>
+                  <div className="display text-[0.95rem] text-fg">{label}</div>
+                  <div className="truncate text-xs text-fg/40">{value}</div>
                 </div>
                 <FiArrowUpRight
-                  className="h-4 w-4 shrink-0 text-white/20 transition-all duration-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
+                  className="h-4 w-4 shrink-0 text-fg/20 transition-all duration-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
                   aria-hidden="true"
                 />
               </motion.a>
@@ -165,8 +164,8 @@ export default function Contact() {
                 <FiMapPin className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="display text-[0.9rem] text-white">Location</div>
-                <div className="text-xs text-white/40">{personal.location}</div>
+                <div className="display text-[0.95rem] text-fg">Location</div>
+                <div className="text-xs text-fg/40">{personal.location}</div>
               </div>
             </motion.div>
           </motion.div>
@@ -252,13 +251,13 @@ export default function Contact() {
                   )}
                 </button>
               </Magnetic>
-              <p className="text-xs text-white/45">
+              <p className="text-xs text-fg/45">
                 Or email me directly at{' '}
                 <a
                   href={gmailComposeUrl(personal.email)}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-white/70 underline"
+                  className="font-semibold text-fg/70 underline"
                 >
                   {personal.email}
                 </a>

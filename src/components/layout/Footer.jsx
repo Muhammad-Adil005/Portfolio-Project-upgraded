@@ -20,12 +20,12 @@ export default function Footer() {
   const wordOpacity = useTransform(scrollYProgress, [0, 0.7], [0, 1]);
 
   return (
-    <footer ref={ref} className="relative overflow-hidden bg-ink-950">
+    <footer ref={ref} className="relative overflow-hidden bg-canvas-alt">
       <div className="container-tight relative">
-        <div className="flex flex-col items-center gap-8 border-t border-white/[0.08] pt-12">
-          <a href="#home" className="display text-xl text-white">
+        <div className="flex flex-col items-center gap-8 border-t border-fg/[0.08] pt-12">
+          <a href="#home" className="display text-xl text-fg">
             {personal.firstName}
-            <span className="text-gradient-neon">.dev</span>
+            <span className="text-gradient">.dev</span>
           </a>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
@@ -33,7 +33,7 @@ export default function Footer() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-semibold text-white/40 transition-colors hover:text-white"
+                  className="text-sm font-semibold text-fg/40 transition-colors hover:text-fg"
                 >
                   {link.label}
                 </a>
@@ -49,7 +49,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-white/50 transition-all duration-300 hover:-translate-y-1 hover:border-brand-fuchsia/50 hover:text-white"
+                  className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-fg/50 transition-all duration-300 hover:-translate-y-1 hover:border-brand-fuchsia/50 hover:text-fg"
                 >
                   <Icon className="h-[1.05rem] w-[1.05rem]" />
                 </a>
@@ -63,7 +63,7 @@ export default function Footer() {
             </a>
           </Magnetic>
 
-          <p className="text-center text-xs text-white/35">
+          <p className="text-center text-xs text-fg/35">
             © {new Date().getFullYear()} {personal.name} · {personal.role} · Built with React,
             Tailwind CSS &amp; Framer Motion
           </p>
@@ -105,7 +105,7 @@ export default function Footer() {
             MUHAMMAD ADIL
           </text>
         </motion.svg>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-canvas-alt via-canvas-alt/70 to-transparent" />
       </div>
     </footer>
   );

@@ -1,28 +1,73 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { FiArrowRight, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin } from 'react-icons/fi';
-import { SiGoogleplay } from 'react-icons/si';
+import { FiArrowDown, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
+import { SiGoogleplay } from 'react-icons/si';
 import { marqueeTech, personal, projects, stats } from '../../data/portfolio';
-import Typewriter from '../ui/Typewriter';
-import { EASE_SOFT, fadeUp, stagger, wordIn } from '../../utils/motion';
+import { EASE_SOFT, fadeUp, stagger } from '../../utils/motion';
 import Beams from '../ui/Beams';
-import CursorGlow from '../ui/CursorGlow';
+import InteractiveGrid from '../ui/InteractiveGrid';
 import Magnetic from '../ui/Magnetic';
 import Marquee from '../ui/Marquee';
 import CountUp from '../ui/CountUp';
 import SkillIcon from '../ui/SkillIcon';
+import SplitReveal from '../ui/SplitReveal';
+import Typewriter from '../ui/Typewriter';
 
-function FloatingBadge({ className, children, delay = 0 }) {
+const BADGES = [
+  { side: 'left', top: '4%', icon: <SkillIcon name="Flutter" className="h-5 w-5" />, title: 'Flutter Expert', sub: 'BLoC · Riverpod · Clean Arch', delay: 1.0 },
+  { side: 'left', top: '38%', icon: <SkillIcon name="React JS" className="h-5 w-5" />, title: 'React Dashboards', sub: 'Admin & analytics web', delay: 1.15 },
+  { side: 'left', top: '72%', icon: <SkillIcon name="PostgreSQL" className="h-5 w-5" />, title: 'Node.js + PostgreSQL', sub: 'APIs that scale', delay: 1.3 },
+  { side: 'right', top: '14%', icon: <SkillIcon name="AI Agents" className="h-5 w-5" />, title: 'AI Integration', sub: 'LLM APIs · RAG · Agents', delay: 1.1 },
+  { side: 'right', top: '50%', icon: <SiGoogleplay className="h-5 w-5 text-emerald-500" />, title: 'Own apps live', sub: 'Gradify · Listiva', delay: 1.25 },
+];
+
+function FloatingBadge({ b, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.85, y: 18 }}
+      initial={{ opacity: 0, scale: 0.8, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease: EASE_SOFT }}
-      className={`glass-dark absolute z-20 rounded-2xl px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] ${className}`}
+      transition={{ duration: 0.8, delay: b.delay, ease: EASE_SOFT }}
+      className={`absolute z-20 hidden sm:block ${b.side === 'left' ? '-left-2 lg:-left-10' : '-right-2 lg:-right-8'}`}
+      style={{ top: b.top }}
     >
-      {children}
+      <div
+        className={`flex items-center gap-2.5 rounded-2xl border border-fg/10 bg-surface/80 px-3.5 py-2.5 shadow-lift backdrop-blur-xl ${
+          index % 2 ? 'animate-float-delayed' : 'animate-float'
+        }`}
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-fg/[0.05]">{b.icon}</span>
+        <div>
+          <div className="text-[0.8rem] font-semibold text-fg">{b.title}</div>
+          <div className="text-[0.66rem] text-fg/50">{b.sub}</div>
+        </div>
+      </div>
     </motion.div>
+  );
+}
+
+/** Circular "available for work" seal that spins slowly around a centre arrow. */
+function RotatingSeal() {
+  const text = ' AVAILABLE FOR WORK · OPEN TO REMOTE ·';
+  return (
+    <a
+      href="#contact"
+      aria-label="Available for work — get in touch"
+      className="group absolute -bottom-4 left-1/2 z-30 hidden h-28 w-28 -translate-x-1/2 sm:block lg:bottom-6 lg:left-auto lg:right-[12%] lg:translate-x-0"
+    >
+      <svg viewBox="0 0 100 100" className="h-full w-full animate-spin-slower">
+        <defs>
+          <path id="seal-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+        </defs>
+        <circle cx="50" cy="50" r="49" className="fill-surface/90 stroke-fg/10" strokeWidth="1" />
+        <text className="fill-fg/70" style={{ fontSize: '8.4px', fontWeight: 600, letterSpacing: '0.2em' }}>
+          <textPath href="#seal-circle">{text}</textPath>
+        </text>
+      </svg>
+      <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange text-white shadow-lg transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
+        <FiArrowUpRight className="h-5 w-5" />
+      </span>
+    </a>
   );
 }
 
@@ -31,103 +76,79 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '14%']);
-  const copyY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-8%']);
-  const fade = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0.25]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '16%']);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.92]);
+  const copyY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%']);
+  const fade = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0.2]);
+
+  const storeApps = projects.filter((p) => p.icon && (p.links.play || p.links.appstore));
 
   return (
-    <section
-      id="home"
-      ref={ref}
-      className="relative isolate overflow-hidden rounded-b-[2rem] bg-ink-950 pb-10 pt-28 sm:rounded-b-[3rem] sm:pt-32 lg:pb-14 lg:pt-36"
-    >
+    <section id="home" ref={ref} className="relative isolate overflow-hidden bg-canvas pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-36">
       <Beams />
-      <CursorGlow targetId="home" />
+      <InteractiveGrid className="[mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,black,transparent)]" />
 
       <motion.div
         style={{ opacity: fade }}
-        className="container-tight relative z-10 grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6"
+        className="container-tight relative z-10 grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6"
       >
         {/* ── Copy ─────────────────────────────────────────── */}
-        <motion.div style={{ y: copyY }} variants={stagger(0.11, 0.15)} initial="hidden" animate="show">
+        <motion.div style={{ y: copyY }} variants={stagger(0.1, 0.2)} initial="hidden" animate="show">
           <motion.div variants={fadeUp()}>
-            <span className="label-pill-dark">
+            <span className="label-pill !normal-case !tracking-normal !text-[0.8rem] !font-medium before:!hidden">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              {personal.availability}
+              {personal.availability} · {personal.location.split('·')[0].trim()}
             </span>
           </motion.div>
 
-          <motion.p
-            variants={fadeUp()}
-            className="mt-7 text-2xl text-white/70 sm:text-[1.75rem]"
-          >
-            <span className="ital">I am</span>{' '}
-            <span className="ital text-white">{personal.name}</span>
-            <span className="ml-2 inline-block text-brand-coral">✦</span>
+          <motion.p variants={fadeUp()} className="mt-7 text-lg font-medium text-fg/60 sm:text-xl">
+            Hi, I&rsquo;m <span className="font-semibold text-fg">{personal.name}</span> 👋
           </motion.p>
 
-          <h1 className="display mt-2 text-[2.7rem] leading-[0.94] text-white sm:text-[4rem] lg:text-[4.6rem] xl:text-[5.1rem]">
-            <span className="block overflow-hidden">
-              <motion.span variants={reduce ? fadeUp() : wordIn} className="block uppercase text-gradient-neon">
-                {personal.roleLine1}
-              </motion.span>
-            </span>
-            <span className="mt-1 flex flex-wrap items-center gap-3 sm:gap-4">
+          <h1 className="display mt-3 text-[2.9rem] leading-[0.98] tracking-[-0.045em] sm:text-[4.2rem] lg:text-[4.6rem] xl:text-[5.2rem]">
+            <SplitReveal text="Senior Flutter" by="char" trigger="mount" delay={0.35} className="block" />
+            <span className="flex flex-wrap items-center gap-x-4">
+              <SplitReveal text={[{ t: 'Developer', accent: true }]} trigger="mount" delay={0.75} className="block" />
               <motion.a
                 href="#projects"
-                variants={reduce ? fadeUp() : wordIn}
                 aria-label="Jump to projects"
-                className="group inline-flex h-9 w-[3.4rem] shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-brand-purple via-brand-fuchsia to-brand-orange shadow-[0_14px_40px_-12px_rgba(217,70,239,0.8)] transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-[6.2rem]"
+                initial={{ opacity: 0, scale: 0.4, rotate: -45 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ duration: 0.9, delay: 1.05, ease: EASE_SOFT }}
+                className="group inline-flex h-11 w-[4.2rem] shrink-0 items-center justify-center rounded-full bg-fg text-canvas transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-[5.6rem]"
               >
-                <FiArrowRight className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-1 sm:h-6 sm:w-6" />
+                <FiArrowDown className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-1 sm:h-6 sm:w-6" />
               </motion.a>
-              <motion.span
-                variants={reduce ? fadeUp() : wordIn}
-                className="block uppercase text-gradient-warm"
-              >
-                {personal.roleLine2}
-              </motion.span>
             </span>
           </h1>
 
-          <motion.p variants={fadeUp()} className="mt-5 font-mono text-sm text-white/70 sm:text-base">
-            <span className="text-brand-coral">~/</span>{' '}
-            <Typewriter words={personal.typed} className="text-white" />
+          <motion.p variants={fadeUp()} className="mt-5 text-base font-medium text-fg/70 sm:text-lg">
+            <span className="text-gradient font-semibold">/</span> <Typewriter words={personal.typed} className="text-fg" />
           </motion.p>
 
-          <motion.p
-            variants={fadeUp()}
-            className="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-white/55 sm:text-lg"
-          >
-            {personal.tagline} With{' '}
-            <strong className="font-bold text-white">
-              {personal.yearsOfExperience} years
-            </strong>{' '}
-            shipping for clients across the Gulf, Europe and North America.
+          <motion.p variants={fadeUp()} className="mt-5 max-w-xl text-[1rem] leading-relaxed text-fg/60 sm:text-lg">
+            {personal.tagline} With <strong className="font-semibold text-fg">{personal.yearsOfExperience} years</strong> shipping for
+            clients across the Gulf, Europe and North America.
           </motion.p>
 
           <motion.div variants={fadeUp()} className="mt-9 flex flex-wrap items-center gap-3">
             <Magnetic>
-              <a href="#contact" className="btn-gradient">
-                Hire Me <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <a href="#projects" className="btn-gradient">
+                View my work <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </Magnetic>
             <Magnetic strength={0.2}>
-              <a href={personal.resumeUrl} download className="btn-glass">
-                <FiDownload className="h-4 w-4" aria-hidden="true" /> Download Resume
+              <a href={personal.resumeUrl} download className="btn-ghost">
+                <FiDownload className="h-4 w-4" aria-hidden="true" /> Download CV
               </a>
             </Magnetic>
           </motion.div>
 
-          <motion.div variants={fadeUp()} className="mt-9 flex items-center gap-4">
-            <span className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-white/30">
-              Find me on
-            </span>
-            <span className="h-px w-8 bg-white/15" />
-            <div className="flex gap-2">
+          <motion.div variants={fadeUp()} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex items-center gap-2">
               {[
                 { href: personal.github, Icon: FiGithub, label: 'GitHub' },
                 { href: personal.linkedin, Icon: FiLinkedin, label: 'LinkedIn' },
@@ -139,22 +160,19 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-brand-fuchsia/50 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-fg/10 bg-surface/70 text-fg/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-fg/30 hover:text-fg"
                 >
                   <Icon className="h-[1.05rem] w-[1.05rem]" />
                 </a>
               ))}
             </div>
-          </motion.div>
 
-          {/* apps live on the stores — real listings only */}
-          <motion.div variants={fadeUp()} className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="eyebrow !text-[0.62rem] text-white/30">Live on the stores</span>
-            <span className="h-px w-8 bg-white/15" />
-            <div className="flex -space-x-2">
-              {projects
-                .filter((p) => p.icon && (p.links.play || p.links.appstore))
-                .map((p) => (
+            <span className="hidden h-6 w-px bg-fg/10 sm:block" />
+
+            {/* apps live on the stores — real listings only */}
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-2">
+                {storeApps.map((p) => (
                   <a
                     key={p.slug}
                     href={p.links.play || p.links.appstore}
@@ -162,31 +180,39 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     title={`${p.title} on ${p.links.play ? 'Google Play' : 'the App Store'}`}
                     aria-label={`${p.title} on ${p.links.play ? 'Google Play' : 'the App Store'}`}
-                    className="relative rounded-xl ring-2 ring-ink-950 transition-transform duration-300 hover:z-10 hover:-translate-y-1 hover:scale-110"
+                    className="relative rounded-xl ring-2 ring-canvas transition-transform duration-300 hover:z-10 hover:-translate-y-1 hover:scale-110"
                   >
                     <img src={p.icon} alt="" width="40" height="40" className="h-10 w-10 rounded-xl" />
                   </a>
                 ))}
+              </div>
+              <span className="text-xs font-medium leading-tight text-fg/50">
+                Apps live on
+                <br />
+                Google Play &amp; App Store
+              </span>
             </div>
           </motion.div>
         </motion.div>
 
         {/* ── Portrait ─────────────────────────────────────── */}
-        <motion.div style={{ y: portraitY }} className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+        <motion.div style={{ y: portraitY, scale: portraitScale }} className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
           <div className="relative">
-            {/* halo behind the cutout */}
-            <div
+            <motion.div
               aria-hidden="true"
-              className="absolute left-1/2 top-[42%] -z-10 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,70,239,0.34),rgba(249,115,22,0.16)_44%,transparent_70%)] blur-2xl"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.4, delay: 0.2, ease: EASE_SOFT }}
+              className="absolute left-1/2 top-[44%] -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-brand-violet/40 via-brand-fuchsia/30 to-brand-orange/30 blur-3xl sm:h-[28rem] sm:w-[28rem]"
             />
             <motion.div
               aria-hidden="true"
-              className="absolute left-1/2 top-[46%] -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.07]"
+              className="absolute left-1/2 top-[46%] -z-10 h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-fg/15 sm:h-[25rem] sm:w-[25rem]"
               animate={reduce ? undefined : { rotate: 360 }}
-              transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
+              transition={{ duration: 50, ease: 'linear', repeat: Infinity }}
             >
-              <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-fuchsia shadow-[0_0_18px_4px_rgba(217,70,239,0.7)]" />
-              <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-brand-orange shadow-[0_0_16px_4px_rgba(249,115,22,0.7)]" />
+              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand-fuchsia shadow-[0_0_18px_4px_rgba(217,70,239,0.6)]" />
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-orange shadow-[0_0_16px_4px_rgba(249,115,22,0.6)]" />
             </motion.div>
 
             <motion.img
@@ -195,117 +221,40 @@ export default function Hero() {
               width="1000"
               height="1200"
               fetchpriority="high"
-              initial={{ opacity: 0, scale: 0.94, y: 34 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 1.1, delay: 0.3, ease: EASE_SOFT }}
-              className="relative z-10 mx-auto w-full max-w-[24rem] select-none mask-fade-b drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] lg:max-w-[27rem]"
+              initial={{ opacity: 0, y: 60, clipPath: 'inset(100% -30% -30% -30%)' }}
+              animate={{ opacity: 1, y: 0, clipPath: 'inset(-30% -30% -30% -30%)' }}
+              transition={{ duration: 1.3, delay: 0.3, ease: EASE_SOFT }}
+              className="relative z-10 mx-auto w-full max-w-[23rem] select-none mask-fade-b lg:max-w-[26rem]"
             />
 
-            {/* left column */}
-            <FloatingBadge className="-left-3 top-[3%] hidden animate-float sm:block lg:-left-10" delay={0.9}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="Flutter" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">Flutter Expert</div>
-                  <div className="text-[0.62rem] text-white/45">Bloc · GetX · Clean Arch</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-left-4 top-[27%] hidden animate-float-delayed sm:block lg:-left-14" delay={1.15}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="React JS" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">React Dashboards</div>
-                  <div className="text-[0.62rem] text-white/45">Admin & analytics web</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-left-3 top-[51%] hidden animate-float sm:block lg:-left-8" delay={1.4}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="Android" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">Android</div>
-                  <div className="text-[0.62rem] text-white/45">Play Store releases</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-left-4 top-[75%] hidden animate-float-delayed sm:block lg:-left-12" delay={1.65}>
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg" aria-hidden="true">⚡</span>
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">24h</div>
-                  <div className="text-[0.62rem] text-white/45">Response time</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            {/* right column */}
-            <FloatingBadge className="-right-2 top-[1%] hidden animate-float-delayed sm:block lg:-right-14" delay={1.0}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="AI" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">AI Integration</div>
-                  <div className="text-[0.62rem] text-white/45">LLM APIs · RAG · Agents</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-right-3 top-[25%] hidden animate-float sm:block lg:-right-6" delay={1.25}>
-              <div className="flex items-center gap-2.5">
-                <SiGoogleplay className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">Own apps live</div>
-                  <div className="text-[0.62rem] text-white/45">Gradify · Listiva</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-right-4 top-[49%] hidden animate-float-delayed sm:block lg:-right-12" delay={1.5}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="Node.js" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">Node.js Backend</div>
-                  <div className="text-[0.62rem] text-white/45">Express · PostgreSQL</div>
-                </div>
-              </div>
-            </FloatingBadge>
-
-            <FloatingBadge className="-right-3 top-[73%] hidden animate-float sm:block lg:-right-8" delay={1.75}>
-              <div className="flex items-center gap-2.5">
-                <SkillIcon name="iOS" className="h-6 w-6" />
-                <div>
-                  <div className="text-[0.82rem] font-bold text-white">iOS</div>
-                  <div className="text-[0.62rem] text-white/45">App Store releases</div>
-                </div>
-              </div>
-            </FloatingBadge>
+            {BADGES.map((b, i) => (
+              <FloatingBadge key={b.title} b={b} index={i} />
+            ))}
+            <RotatingSeal />
           </div>
         </motion.div>
       </motion.div>
 
       {/* ── Stats strip ──────────────────────────────────── */}
-      <div className="container-tight relative z-10 mt-8 lg:mt-2">
+      <div className="container-tight relative z-10 mt-14 lg:mt-8">
         <motion.dl
-          variants={stagger(0.08, 0.8)}
+          variants={stagger(0.08, 1.1)}
           initial="hidden"
           animate="show"
-          className="glass-dark grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/[0.07] sm:grid-cols-4"
+          className="grid grid-cols-2 overflow-hidden rounded-3xl border border-fg/[0.08] bg-surface/70 backdrop-blur-xl sm:grid-cols-4"
         >
-          {stats.map((s) => (
+          {stats.map((s, i) => (
             <motion.div
               key={s.label}
               variants={fadeUp(0, 18)}
-              className="group bg-ink-950/70 px-4 py-6 text-center transition-colors duration-300 hover:bg-ink-900/80"
+              className={`group relative px-4 py-6 text-center transition-colors duration-300 hover:bg-fg/[0.03] ${
+                i % 2 ? '' : 'border-r border-fg/[0.08]'
+              } ${i < 2 ? 'border-b border-fg/[0.08] sm:border-b-0' : ''} ${i === 1 ? 'sm:border-r' : ''}`}
             >
-              <dd className="display text-2xl text-white sm:text-[1.85rem]">
-                <CountUp value={s.value} className="text-gradient-warm" />
+              <dd className="display text-[1.9rem] text-fg sm:text-[2.2rem]">
+                <CountUp value={s.value} className="text-gradient" />
               </dd>
-              <dt className="mt-1.5 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-white/35">
-                {s.label}
-              </dt>
+              <dt className="mt-1 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-fg/45">{s.label}</dt>
             </motion.div>
           ))}
         </motion.dl>
@@ -315,19 +264,17 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.8 }}
-        className="relative z-10 mt-10 border-t border-white/[0.07] pt-8"
+        transition={{ delay: 1.4, duration: 0.8 }}
+        className="relative z-10 mt-12"
       >
-        <Marquee speed={38}>
+        <Marquee speed={40}>
           {marqueeTech.map((t) => (
             <div
               key={t}
-              className="mx-4 flex shrink-0 items-center gap-2.5 opacity-55 transition-opacity duration-300 hover:opacity-100 sm:mx-7"
+              className="mx-5 flex shrink-0 items-center gap-2.5 opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:mx-8"
             >
               <SkillIcon name={t} className="h-5 w-5 sm:h-6 sm:w-6" />
-              <span className="whitespace-nowrap text-sm font-semibold text-white/80 sm:text-base">
-                {t}
-              </span>
+              <span className="whitespace-nowrap text-sm font-medium text-fg/80 sm:text-base">{t}</span>
             </div>
           ))}
         </Marquee>

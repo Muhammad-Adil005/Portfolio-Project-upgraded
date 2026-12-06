@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 import { navLinks, personal } from '../../data/portfolio';
 import Magnetic from '../ui/Magnetic';
+import ThemeToggle from '../ui/ThemeToggle';
 
 const SECTION_IDS = navLinks.map((l) => l.href.slice(1));
 
@@ -53,16 +54,16 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto flex max-w-[72rem] items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled
-            ? 'border-white/12 bg-ink-950/70 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl'
-            : 'border-white/10 bg-white/[0.04] backdrop-blur-xl'
+            ? 'border-fg/10 bg-canvas/75 shadow-lift backdrop-blur-2xl'
+            : 'border-fg/[0.06] bg-canvas/40 backdrop-blur-xl'
         }`}
       >
         <a
           href="#home"
-          className="display shrink-0 pl-1.5 text-base tracking-tight text-white sm:text-lg"
+          className="display shrink-0 pl-1.5 text-base text-fg sm:text-lg"
         >
           {personal.firstName}
-          <span className="text-gradient-neon">.dev</span>
+          <span className="text-gradient">.dev</span>
         </a>
 
         {/* Desktop links — the active pill slides between items */}
@@ -74,8 +75,8 @@ export default function Navbar() {
               <li key={link.href} className="relative">
                 <a
                   href={link.href}
-                  className={`relative z-10 block rounded-full px-4 py-2 text-[0.83rem] font-semibold transition-colors duration-300 ${
-                    isActive ? 'text-white' : 'text-white/55 hover:text-white'
+                  className={`relative z-10 block rounded-full px-4 py-2 text-[0.85rem] font-medium transition-colors duration-300 ${
+                    isActive ? 'text-fg' : 'text-fg/55 hover:text-fg'
                   }`}
                 >
                   {link.label}
@@ -84,7 +85,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-active"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full border border-white/15 bg-white/10"
+                    className="absolute inset-0 rounded-full border border-fg/10 bg-fg/[0.06]"
                   />
                 )}
               </li>
@@ -93,6 +94,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Magnetic strength={0.2} className="hidden md:inline-flex">
             <a href="#contact" className="btn-gradient !px-5 !py-2.5 !text-[0.82rem]">
               Let&rsquo;s Collaborate
@@ -104,7 +106,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white backdrop-blur-md transition-colors hover:bg-white/[0.14] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-fg/10 bg-surface/70 text-fg backdrop-blur-md transition-colors hover:bg-fg/10 md:hidden"
           >
             {open ? <FiX /> : <FiMenu />}
           </button>
@@ -119,7 +121,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-2 max-w-[72rem] overflow-hidden rounded-3xl border border-white/12 bg-ink-950/92 p-3 backdrop-blur-2xl md:hidden"
+            className="mx-auto mt-2 max-w-[72rem] overflow-hidden rounded-3xl border border-fg/10 bg-canvas/95 p-3 shadow-lift backdrop-blur-2xl md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link, i) => (
@@ -132,7 +134,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-semibold text-white/75 transition-colors hover:bg-white/[0.07] hover:text-white"
+                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-medium text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg"
                   >
                     {link.label}
                     <FiArrowUpRight className="h-4 w-4 opacity-40" aria-hidden="true" />

@@ -6,7 +6,7 @@ import { fadeUp, stagger, viewport } from '../../utils/motion';
 
 export default function Skills() {
   return (
-    <section id="skills" className="section relative overflow-hidden bg-white">
+    <section id="skills" className="section relative overflow-hidden bg-canvas">
       <div className="bg-dots-light absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
 
       <div className="container-tight relative">
@@ -38,7 +38,7 @@ export default function Skills() {
                   {String(gi + 1).padStart(2, '0')}
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-r from-brand-orange/40 to-transparent" />
-                <h3 className="display text-[0.72rem] uppercase tracking-[0.18em] text-slate-400">
+                <h3 className="display text-[0.72rem] uppercase tracking-[0.18em] text-fg/45">
                   {group.title}
                 </h3>
               </div>
@@ -49,7 +49,7 @@ export default function Skills() {
               >
                 {group.skills.map((skill) => (
                   <motion.li key={skill} variants={fadeUp(0, 10)}>
-                    <span className="chip-light hover:-translate-y-0.5 hover:border-brand-purple/45 hover:text-ink-950 hover:shadow-[0_8px_22px_-10px_rgba(168,85,247,0.6)]">
+                    <span className="chip-light hover:-translate-y-0.5 hover:border-brand-purple/45 hover:text-fg hover:shadow-[0_8px_22px_-10px_rgba(168,85,247,0.6)]">
                       <SkillIcon name={skill} className="h-4 w-4" />
                       {skill}
                     </span>

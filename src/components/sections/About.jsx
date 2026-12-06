@@ -11,7 +11,7 @@ const diffIcons = [FiAward, FiLayers, FiPackage];
 
 export default function About() {
   return (
-    <section id="about" className="section relative overflow-hidden bg-white">
+    <section id="about" className="section relative overflow-hidden bg-canvas">
       <div
         aria-hidden="true"
         className="absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.10),transparent_68%)] blur-2xl"
@@ -27,8 +27,7 @@ export default function About() {
           title={[
             { t: 'Engineering apps that ', muted: false },
             { t: 'ship, scale', accent: true },
-            ' & ',
-            { t: 'delight', italic: true },
+            ' & ', { t: 'delight', accent: true },
             { t: ' — not just screens that compile.', muted: true },
           ]}
           subtitle="A senior engineer's mindset applied to every line of code, every release, every user."
@@ -41,7 +40,7 @@ export default function About() {
               <motion.p
                 key={i}
                 variants={fadeUp()}
-                className="mb-5 text-[1.02rem] leading-relaxed text-slate-600"
+                className="mb-5 text-[1.02rem] leading-relaxed text-fg/70"
               >
                 {para}
               </motion.p>
@@ -53,14 +52,14 @@ export default function About() {
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-purple to-brand-orange">
                     <FiCheck className="h-3 w-3 text-white" aria-hidden="true" />
                   </span>
-                  <span className="text-[0.95rem] leading-relaxed text-slate-600">{h}</span>
+                  <span className="text-[0.95rem] leading-relaxed text-fg/70">{h}</span>
                 </motion.li>
               ))}
             </motion.ul>
 
             {/* Signature card */}
             <Reveal delay={0.15} className="mt-10">
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-lift">
+              <div className="flex items-center gap-4 rounded-2xl border border-fg/10 bg-canvas p-4 shadow-lift">
                 <img
                   src={personal.avatar}
                   alt={personal.name}
@@ -70,8 +69,8 @@ export default function About() {
                   className="h-14 w-14 rounded-full object-cover ring-2 ring-brand-fuchsia/30"
                 />
                 <div>
-                  <div className="display text-[0.98rem] text-ink-950">{personal.name}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="display text-[0.98rem] text-fg">{personal.name}</div>
+                  <div className="text-xs text-fg/55">
                     {personal.role} · {personal.location}
                   </div>
                 </div>
@@ -95,10 +94,10 @@ export default function About() {
                   variants={fadeUp(0, 22)}
                   className="card-soft group p-4 text-center hover:-translate-y-1 hover:shadow-lift-lg sm:p-5"
                 >
-                  <div className="display text-xl text-ink-950 sm:text-2xl">
+                  <div className="display text-xl text-fg sm:text-2xl">
                     <CountUp value={m.value} />
                   </div>
-                  <div className="mt-1 text-[0.66rem] font-bold uppercase tracking-wider text-ink-950/55">
+                  <div className="mt-1 text-[0.66rem] font-bold uppercase tracking-wider text-fg/55">
                     {m.label}
                   </div>
                 </motion.div>
@@ -117,8 +116,8 @@ export default function About() {
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="display text-[1.02rem] text-ink-950">{d.title}</h3>
-                          <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{d.text}</p>
+                          <h3 className="display text-[1.02rem] text-fg">{d.title}</h3>
+                          <p className="mt-1.5 text-sm leading-relaxed text-fg/55">{d.text}</p>
                         </div>
                       </div>
                     </div>

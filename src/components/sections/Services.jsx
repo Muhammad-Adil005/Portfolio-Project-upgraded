@@ -29,7 +29,7 @@ const iconMap = {
 
 export default function Services() {
   return (
-    <section id="services" className="section relative overflow-hidden bg-ink-950">
+    <section id="services" className="section relative overflow-hidden bg-canvas-alt">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 -top-32 h-[34rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(139,92,246,0.22),transparent_70%)]"
@@ -38,13 +38,11 @@ export default function Services() {
 
       <div className="container-tight relative">
         <SectionHeading
-          dark
           eyebrow="Services"
           title={[
             { t: 'How I help your business ', muted: false },
             { t: 'move faster', accent: true },
-            { t: ' and ' },
-            { t: 'ship sooner', italic: true },
+            { t: ' and ' }, { t: 'ship sooner', accent: true },
           ]}
           subtitle="Whether you're a startup validating an idea or an enterprise scaling a product — you get one engineer who owns the whole mobile pipeline."
         />
@@ -61,11 +59,11 @@ export default function Services() {
             return (
               <motion.div key={service.title} variants={fadeUp(0, 26)}>
                 <TiltCard max={6} glareColor="rgba(255,255,255,0.10)">
-                  <div className="ring-conic glass-dark group relative h-full overflow-hidden rounded-[1.6rem] p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white/[0.09]">
+                  <div className="ring-conic glass-dark group relative h-full overflow-hidden rounded-[1.6rem] p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-fg/[0.09]">
                     {/* number watermark */}
                     <span
                       aria-hidden="true"
-                      className="display pointer-events-none absolute -right-1 -top-3 text-[4.5rem] leading-none text-white/[0.045] transition-colors duration-500 group-hover:text-white/[0.09]"
+                      className="display pointer-events-none absolute -right-1 -top-3 text-[4.5rem] leading-none text-fg/[0.045] transition-colors duration-500 group-hover:text-fg/[0.09]"
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -74,14 +72,14 @@ export default function Services() {
                       <Icon className="h-[1.35rem] w-[1.35rem]" aria-hidden="true" />
                     </div>
 
-                    <h3 className="display relative mt-6 text-[1.05rem] text-white">
+                    <h3 className="display relative mt-6 text-[1.1rem] text-fg">
                       {service.title}
                     </h3>
-                    <p className="relative mt-2.5 text-sm leading-relaxed text-white/50">
+                    <p className="relative mt-2.5 text-sm leading-relaxed text-fg/50">
                       {service.text}
                     </p>
 
-                    <span className="relative mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/0 transition-all duration-500 group-hover:text-brand-coral">
+                    <span className="relative mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-fg/0 transition-all duration-500 group-hover:text-brand-coral">
                       Let&rsquo;s talk <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </div>
