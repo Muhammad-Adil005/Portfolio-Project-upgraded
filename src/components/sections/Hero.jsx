@@ -46,7 +46,6 @@ function FloatingBadge({ b, index }) {
   );
 }
 
-/** Circular "available for work" seal that spins slowly around a centre arrow. */
 function RotatingSeal() {
   const text = ' AVAILABLE FOR WORK · OPEN TO REMOTE ·';
   return (
@@ -64,7 +63,7 @@ function RotatingSeal() {
           <textPath href="#seal-circle">{text}</textPath>
         </text>
       </svg>
-      <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange text-white shadow-lg transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
+      <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-indigo via-brand-blue to-brand-sky text-white shadow-lg transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
         <FiArrowUpRight className="h-5 w-5" />
       </span>
     </a>
@@ -92,7 +91,6 @@ export default function Hero() {
         style={{ opacity: fade }}
         className="container-tight relative z-10 grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6"
       >
-        {/* ── Copy ─────────────────────────────────────────── */}
         <motion.div style={{ y: copyY }} variants={stagger(0.1, 0.2)} initial="hidden" animate="show">
           <motion.div variants={fadeUp()}>
             <span className="label-pill !normal-case !tracking-normal !text-[0.8rem] !font-medium before:!hidden">
@@ -168,7 +166,6 @@ export default function Hero() {
 
             <span className="hidden h-6 w-px bg-fg/10 sm:block" />
 
-            {/* apps live on the stores — real listings only */}
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2">
                 {storeApps.map((p) => (
@@ -194,7 +191,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* ── Portrait ─────────────────────────────────────── */}
         <motion.div style={{ y: portraitY, scale: portraitScale }} className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
           <div className="relative">
             <motion.div
@@ -202,7 +198,7 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.4, delay: 0.2, ease: EASE_SOFT }}
-              className="absolute left-1/2 top-[44%] -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-brand-violet/40 via-brand-fuchsia/30 to-brand-orange/30 blur-3xl sm:h-[28rem] sm:w-[28rem]"
+              className="absolute left-1/2 top-[44%] -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-brand-indigo/40 via-brand-blue/30 to-brand-sky/30 blur-3xl sm:h-[28rem] sm:w-[28rem]"
             />
             <motion.div
               aria-hidden="true"
@@ -210,8 +206,8 @@ export default function Hero() {
               animate={reduce ? undefined : { rotate: 360 }}
               transition={{ duration: 50, ease: 'linear', repeat: Infinity }}
             >
-              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand-fuchsia shadow-[0_0_18px_4px_rgba(59,130,246,0.6)]" />
-              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-orange shadow-[0_0_16px_4px_rgba(14,165,233,0.6)]" />
+              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand-blue shadow-[0_0_18px_4px_rgba(59,130,246,0.6)]" />
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-sky shadow-[0_0_16px_4px_rgba(14,165,233,0.6)]" />
             </motion.div>
 
             <motion.img
@@ -234,7 +230,6 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* ── Stats strip ──────────────────────────────────── */}
       <div className="container-tight relative z-10 mt-14 lg:mt-8">
         <motion.dl
           variants={stagger(0.08, 1.1)}
@@ -259,7 +254,6 @@ export default function Hero() {
         </motion.dl>
       </div>
 
-      {/* ── Tech marquee ─────────────────────────────────── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

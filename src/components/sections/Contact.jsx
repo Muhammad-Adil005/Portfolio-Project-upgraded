@@ -19,9 +19,6 @@ import CursorGlow from '../ui/CursorGlow';
 import { personal } from '../../data/portfolio';
 import { fadeUp, stagger, viewport } from '../../utils/motion';
 
-// Opens Gmail's web compose window with the recipient pre-filled — unlike
-// mailto:, this doesn't depend on the visitor having a default desktop mail
-// client configured.
 const gmailComposeUrl = (email) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
@@ -31,7 +28,7 @@ const channels = [
     value: personal.email,
     href: gmailComposeUrl(personal.email),
     Icon: FiMail,
-    color: 'from-brand-violet to-brand-fuchsia',
+    color: 'from-brand-indigo to-brand-blue',
   },
   {
     label: 'WhatsApp',
@@ -60,16 +57,10 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
 
-  // Submits via Web3Forms (https://web3forms.com) — a static-site-friendly
-  // form backend that emails the submission straight to personal.email.
-  // Works on any host (Vercel, Netlify, GitHub Pages, ...) since it's just
-  // a fetch to their API, no server of our own required.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (e.target['bot-field'].value) return; // honeypot tripped — silently drop
 
-    // No Web3Forms key configured yet: hand the message to Gmail compose so it
-    // still reaches the inbox instead of failing silently.
     if (!personal.web3formsAccessKey || personal.web3formsAccessKey.startsWith('YOUR_')) {
       const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
       const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
@@ -101,7 +92,7 @@ export default function Contact() {
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const inputClass =
-    'w-full rounded-xl border border-fg/10 bg-fg/[0.045] px-4 py-3.5 text-sm text-fg placeholder:text-fg/35 transition-all duration-300 focus:border-brand-fuchsia/60 focus:bg-fg/[0.08]';
+    'w-full rounded-xl border border-fg/10 bg-fg/[0.045] px-4 py-3.5 text-sm text-fg placeholder:text-fg/35 transition-all duration-300 focus:border-brand-blue/60 focus:bg-fg/[0.08]';
   const labelClass =
     'mb-2 block text-[0.66rem] font-bold uppercase tracking-[0.16em] text-fg/40';
 
@@ -111,7 +102,7 @@ export default function Contact() {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(59,130,246,0.22),transparent_70%)]"
       />
-      <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
+      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
       <CursorGlow targetId="contact" />
       <Shapes variant="c" />
 
@@ -124,7 +115,6 @@ export default function Contact() {
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-          {/* channels */}
           <motion.div
             variants={stagger(0.09)}
             initial="hidden"
@@ -139,7 +129,7 @@ export default function Contact() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="group glass-dark flex items-center gap-4 rounded-2xl p-5 transition-all duration-400 hover:-translate-y-1 hover:border-brand-fuchsia/40 hover:bg-fg/[0.09]"
+                className="group card flex items-center gap-4 rounded-2xl p-5 transition-all duration-400 hover:-translate-y-1 hover:border-brand-blue/40 hover:bg-fg/[0.09]"
               >
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${color} text-white shadow-lg transition-transform duration-400 group-hover:scale-110`}
@@ -151,14 +141,14 @@ export default function Contact() {
                   <div className="truncate text-xs text-fg/40">{value}</div>
                 </div>
                 <FiArrowUpRight
-                  className="h-4 w-4 shrink-0 text-fg/20 transition-all duration-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
+                  className="h-4 w-4 shrink-0 text-fg/20 transition-all duration-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-sky-light"
                   aria-hidden="true"
                 />
               </motion.a>
             ))}
 
-            <motion.div variants={fadeUp(0, 22)} className="glass-dark flex items-center gap-4 rounded-2xl p-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-rose to-brand-orange text-white shadow-lg">
+            <motion.div variants={fadeUp(0, 22)} className="card flex items-center gap-4 rounded-2xl p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-sky-light to-brand-sky text-white shadow-lg">
                 <FiMapPin className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -168,7 +158,6 @@ export default function Contact() {
             </motion.div>
           </motion.div>
 
-          {/* form */}
           <motion.form
             variants={fadeUp(0.12)}
             initial="hidden"
@@ -176,7 +165,7 @@ export default function Contact() {
             viewport={viewport}
             onSubmit={handleSubmit}
             name="contact"
-            className="glass-dark relative flex flex-col gap-5 overflow-hidden rounded-[1.75rem] p-7 sm:p-9"
+            className="card relative flex flex-col gap-5 overflow-hidden rounded-[1.75rem] p-7 sm:p-9"
           >
             <div
               aria-hidden="true"

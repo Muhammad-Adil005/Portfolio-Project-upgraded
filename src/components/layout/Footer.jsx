@@ -49,7 +49,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-fg/50 transition-all duration-300 hover:-translate-y-1 hover:border-brand-fuchsia/50 hover:text-fg"
+                  className="card flex h-10 w-10 items-center justify-center rounded-full text-fg/50 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/50 hover:text-fg"
                 >
                   <Icon className="h-[1.05rem] w-[1.05rem]" />
                 </a>
@@ -58,7 +58,7 @@ export default function Footer() {
           </ul>
 
           <Magnetic strength={0.22}>
-            <a href="#home" className="btn-glass !px-5 !py-2.5 !text-xs">
+            <a href="#home" className="btn-ghost !px-5 !py-2.5 !text-xs">
               <FiArrowUp className="h-3.5 w-3.5" aria-hidden="true" /> Back to top
             </a>
           </Magnetic>
@@ -70,9 +70,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant wordmark that rises into place as the footer arrives.
-          Drawn as SVG with textLength so it fits the viewport exactly at any
-          width, whatever font ends up loading. */}
       <div className="relative mt-10 overflow-hidden" aria-hidden="true">
         <motion.svg
           style={{ y: wordY, opacity: wordOpacity }}

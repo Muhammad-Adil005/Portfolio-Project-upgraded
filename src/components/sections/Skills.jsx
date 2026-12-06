@@ -8,7 +8,7 @@ import { fadeUp, stagger, viewport } from '../../utils/motion';
 export default function Skills() {
   return (
     <section id="skills" className="section relative overflow-hidden bg-canvas">
-      <div className="bg-dots-light absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
+      <div className="bg-dots absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
 
       <Shapes variant="c" />
 
@@ -30,13 +30,13 @@ export default function Skills() {
             <motion.div
               key={group.title}
               variants={fadeUp(0, 28)}
-              className="ring-conic card-light relative overflow-hidden p-7 hover:-translate-y-1 hover:shadow-lift-lg"
+              className="border-beam card relative overflow-hidden p-7 hover:-translate-y-1 hover:shadow-lift-lg"
             >
               <div className="flex items-center gap-3">
-                <span className="display text-xs text-brand-orange">
+                <span className="display text-xs text-brand-sky">
                   {String(gi + 1).padStart(2, '0')}
                 </span>
-                <span className="h-px flex-1 bg-gradient-to-r from-brand-orange/40 to-transparent" />
+                <span className="h-px flex-1 bg-gradient-to-r from-brand-sky/40 to-transparent" />
                 <h3 className="display text-[0.72rem] uppercase tracking-[0.18em] text-fg/45">
                   {group.title}
                 </h3>
@@ -48,7 +48,7 @@ export default function Skills() {
               >
                 {group.skills.map((skill) => (
                   <motion.li key={skill} variants={fadeUp(0, 10)}>
-                    <span className="chip-light hover:-translate-y-0.5 hover:border-brand-purple/45 hover:text-fg hover:shadow-[0_8px_22px_-10px_rgba(99,102,241,0.6)]">
+                    <span className="chip hover:-translate-y-0.5 hover:border-brand-indigo/45 hover:text-fg hover:shadow-[0_8px_22px_-10px_rgba(99,102,241,0.6)]">
                       <SkillIcon name={skill} className="h-4 w-4" />
                       {skill}
                     </span>

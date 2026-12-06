@@ -34,9 +34,9 @@ export default function Certifications() {
             <motion.div
               key={cert.title}
               variants={fadeUp(0, 22)}
-              className="group flex items-center gap-4 rounded-2xl border border-fg/[0.08] bg-fg/[0.035] p-5 backdrop-blur-xl transition-all duration-400 hover:-translate-y-1 hover:border-brand-fuchsia/35 hover:bg-fg/[0.075]"
+              className="group flex items-center gap-4 rounded-2xl border border-fg/[0.08] bg-fg/[0.035] p-5 backdrop-blur-xl transition-all duration-400 hover:-translate-y-1 hover:border-brand-blue/35 hover:bg-fg/[0.075]"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-orange/25 to-brand-fuchsia/25 text-brand-amber transition-transform duration-500 group-hover:scale-110">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-sky/25 to-brand-blue/25 text-brand-cyan transition-transform duration-500 group-hover:scale-110">
                 <FiAward className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">

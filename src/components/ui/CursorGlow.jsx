@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-/**
- * A soft violet light that trails the cursor over the dark hero only.
- * Skipped entirely on touch devices and for reduced-motion users.
- */
 export default function CursorGlow({ targetId = 'home' }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(false);

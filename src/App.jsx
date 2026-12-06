@@ -11,13 +11,10 @@ import Services from './components/sections/Services';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
 import Experience from './components/sections/Experience';
-// Testimonials is kept but not rendered: its quotes are placeholders. Re-add
-// <Testimonials /> once you have real, attributable client quotes.
 import Certifications from './components/sections/Certifications';
 import Faq from './components/sections/Faq';
 import Contact from './components/sections/Contact';
 
-/** Huge scroll-velocity text band between sections — solid and outlined words alternate. */
 function MarqueeBand({ words, className = '' }) {
   return (
     <div className={`relative overflow-hidden border-y border-fg/[0.07] bg-canvas py-8 sm:py-10 ${className}`}>

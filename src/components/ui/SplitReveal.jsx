@@ -1,14 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE_SOFT } from '../../utils/motion';
 
-/**
- * Masked text reveal: each word (or character) slides up from behind a clip
- * line, staggered. Pass plain text, or an array of { t, accent } tokens so
- * highlighted words get the brand gradient.
- *
- *   by="word" (default) — headings      by="char" — the big hero headline
- *   trigger="view" (default) — on scroll   trigger="mount" — immediately
- */
 export default function SplitReveal({
   text,
   as = 'span',
@@ -23,7 +15,6 @@ export default function SplitReveal({
   const tokens = (Array.isArray(text) ? text : [text]).map((tk) => (typeof tk === 'string' ? { t: tk } : tk));
   const step = stagger ?? (by === 'char' ? 0.028 : 0.06);
 
-  // Flatten into words, keeping which token (accent or not) each came from.
   const words = [];
   tokens.forEach((tk) => {
     tk.t.split(/(\s+)/).forEach((w) => {

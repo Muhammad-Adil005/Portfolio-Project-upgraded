@@ -15,10 +15,6 @@ const wrap = (min, max, v) => {
   return ((((v - min) % r) + r) % r) + min;
 };
 
-/**
- * Giant marquee whose speed (and direction) follows how fast you scroll —
- * scroll faster and it races, scroll back up and it reverses.
- */
 export default function VelocityMarquee({ children, baseVelocity = 2.5, className = '' }) {
   const reduce = useReducedMotion();
   const base = useMotionValue(0);

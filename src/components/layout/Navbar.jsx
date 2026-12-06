@@ -19,7 +19,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Highlight the nav item for whichever section owns the middle of the screen.
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -66,7 +65,6 @@ export default function Navbar() {
           <span className="text-gradient">.dev</span>
         </a>
 
-        {/* Desktop links — the active pill slides between items */}
         <ul className="hidden items-center gap-0.5 md:flex">
           {navLinks.map((link) => {
             const id = link.href.slice(1);
@@ -113,7 +111,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile sheet */}
       <AnimatePresence>
         {open && (
           <motion.div

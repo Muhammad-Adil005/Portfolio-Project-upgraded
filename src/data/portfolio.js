@@ -1,35 +1,23 @@
-// ─────────────────────────────────────────────────────────────
-//  EDIT THIS FILE to personalize the entire portfolio.
-//  Every section reads its content from here.
-// ─────────────────────────────────────────────────────────────
+// All portfolio content lives here; every section reads from this file.
 
 export const personal = {
   name: 'Muhammad Adil',
   firstName: 'Adil',
   role: 'Senior Flutter Developer',
-  /** Shown as the rotating line under the hero headline. */
-  titles: ['Senior Flutter Developer', 'Full-Stack Developer', 'Software Engineer'],
-  /** Typed under the headline (the headline already says Senior Flutter Developer). */
   typed: ['Full-Stack Developer', 'Software Engineer', 'Android & iOS Engineer', 'AI Integrations · LLM · RAG'],
-  roleLine1: 'Senior Flutter',
-  roleLine2: 'Developer',
   tagline: 'Android, iOS & web products — from Flutter apps to the Node.js and AI services behind them.',
   yearsOfExperience: '5+',
   location: 'Pakistan · Open to Gulf & Remote',
   email: 'muhammadadil102030@gmail.com',
-  phone: '+92 303 9888185',
   whatsapp: 'https://wa.me/923039888185',
   linkedin: 'https://www.linkedin.com/in/muhammad-adil-flutter/',
   github: 'https://github.com/Muhammad-Adil005',
-  portfolioUrl: 'https://muhammad-adil-portfolio.netlify.app/',
-  resumeUrl: '/resume.pdf', // drop your resume file into /public as resume.pdf
-  portrait: '/adil-portrait.webp', // background-removed hero cutout
-  avatar: '/adil-avatar.webp', // square photo for the About / Footer
+  resumeUrl: '/resume.pdf',
+  portrait: '/adil-portrait.webp',
+  avatar: '/adil-avatar.webp',
   availability: 'Available for work',
   responseTime: 'Replies within 24 hours',
-  // Free access key from https://web3forms.com (enter your email, no signup/password
-  // needed — they email you a key instantly). Powers the Contact form below; without
-  // a real key here, submissions will fail.
+  // Contact form key from https://web3forms.com. Without a real key the form opens Gmail instead.
   web3formsAccessKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
 };
 
@@ -40,7 +28,6 @@ export const stats = [
   { value: '20+', label: 'Technologies Mastered' },
 ];
 
-/** Scrolling tech strip under the hero. Names must match SkillIcon keys. */
 export const marqueeTech = [
   'Flutter',
   'Dart',
@@ -60,16 +47,6 @@ export const marqueeTech = [
 ];
 
 export const about = {
-  summary: [
-    `I'm a Senior Flutter Developer and full-stack software engineer with 5+ years of hands-on experience designing, building and shipping Android, iOS and web products for startups, agencies and enterprise clients across the Gulf region, Europe and North America.`,
-    `My focus is simple: apps that feel fast, look beautiful, and scale without breaking. From architecting clean, testable codebases to publishing on the Play Store and App Store, I own the full delivery cycle — including the React dashboards, Node.js and PostgreSQL backends, and AI integrations that power it.`,
-  ],
-  highlights: [
-    'Shipped 25+ production apps across e-commerce, fintech, health, and on-demand services',
-    'Led Flutter teams and mentored junior developers on architecture and code quality',
-    'Reduced app startup time and crash rates through profiling and performance tuning',
-    'Built full-stack products end to end with Flutter, React, Node.js, PostgreSQL and Firebase',
-  ],
   differentiators: [
     {
       title: 'Product mindset',
@@ -84,11 +61,10 @@ export const about = {
       text: 'From Figma to store release: CI/CD pipelines, store publishing, crash monitoring, and iteration.',
     },
   ],
-  /** Bento tiles in the About section. */
   metrics: [
-    { value: '99.7%', label: 'Crash-free sessions', note: 'Across shipped production apps' },
-    { value: '3', label: 'Continents served', note: 'Gulf, Europe & North America' },
-    { value: '20+', label: 'API integrations', note: 'Payments, maps, auth & realtime' },
+    { value: '99.7%', label: 'Crash-free sessions' },
+    { value: '3', label: 'Continents served' },
+    { value: '20+', label: 'API integrations' },
   ],
 };
 
@@ -231,15 +207,6 @@ export const experience = [
   },
 ];
 
-/**
- * Featured work. Every fact below comes from a public store listing, a public
- * GitHub README, or the owner's own brief — nothing is invented.
- *
- *  category  'personal' = my own product · 'client' = built for a client / employer
- *  links     only real, reachable destinations; leave a key out when there is none
- *  shots     real screenshots (store listings / repo) in /public/projects
- *  access    shown when there is no public link (private repo, client NDA …)
- */
 export const projects = [
   {
     slug: 'route-companion',
@@ -476,54 +443,40 @@ export const projects = [
   },
 ];
 
-/** Public repositories on GitHub, verified against each README / source. */
 export const openSource = [
   {
     title: 'Tickify Wallet',
     kicker: 'Ticket wallet + QR verifier',
-    description:
-      'A ticket wallet and QR-code verifier built for an Egyptian client brief, with Bloc everywhere, get_it + injectable for DI, go_router deep links, theming and accessibility.',
     tech: ['Flutter', 'Bloc', 'go_router', 'get_it'],
-    image: '/projects/tickify-1.jpg',
     github: 'https://github.com/Muhammad-Adil005/tickify_wallet',
   },
   {
     title: 'LearnFlow AI',
     kicker: 'AI study assistant',
-    description:
-      'An AI study assistant built on Google Gemini 2.5 Flash: chat tutor, PDF summarizer, quiz generator and study planner, with progress synced through Firebase.',
     tech: ['Flutter', 'Gemini AI', 'Firebase', 'Syncfusion PDF'],
     github: 'https://github.com/Muhammad-Adil005/LearnFlowAI_Project',
   },
   {
     title: 'Cat Breed Identifier',
     kicker: 'On-device ML',
-    description:
-      'Identifies a cat’s breed from a photo with an on-device TensorFlow Lite model, so predictions work offline with no server round-trip.',
     tech: ['Flutter', 'TensorFlow Lite', 'Image Picker'],
     github: 'https://github.com/Muhammad-Adil005/cats-breed-identifier',
   },
   {
     title: 'LegalStartUp',
     kicker: 'Three-sided marketplace',
-    description:
-      'A Flutter marketplace that connects entrepreneurs, freelancers and investors, with a separate flow for each role.',
     tech: ['Flutter', 'Custom UI', 'Ratings & Reviews'],
     github: 'https://github.com/Muhammad-Adil005/LegalStartUp',
   },
   {
     title: 'Snil',
     kicker: 'Ride-sharing app',
-    description:
-      'A ride-sharing app with OTP phone onboarding and a neumorphic design system, built to model rider flows end to end.',
     tech: ['Flutter', 'Provider', 'OTP Auth'],
     github: 'https://github.com/Muhammad-Adil005/snil_app',
   },
   {
     title: 'FlashChat',
     kicker: 'Real-time messaging',
-    description:
-      'A real-time chat app with Firebase Auth and live Firestore message sync, using GetX, named routes and Hero animations.',
     tech: ['Flutter', 'GetX', 'Firebase'],
     github: 'https://github.com/Muhammad-Adil005/flash-chat-app',
   },
@@ -586,24 +539,6 @@ export const certifications = [
   { title: 'Scrum Foundation Professional Certification (SFPC)', issuer: 'Certiprof', year: '' },
   { title: 'Flutter & Dart — The Complete Guide', issuer: 'Udemy', year: '' },
   { title: 'AI For Everyone', issuer: 'DeepLearning.AI', year: '' },
-];
-
-export const testimonials = [
-  {
-    name: 'Ahmed Al-Rashid',
-    role: 'CEO, Retail Startup — Riyadh',
-    text: 'Muhammad Adil delivered our e-commerce app ahead of schedule with exceptional quality. Communication was clear throughout, and the app has been rock-solid since launch.',
-  },
-  {
-    name: 'Sarah Mitchell',
-    role: 'Product Manager — London',
-    text: 'One of the best mobile developers we have worked with. He does not just write code — he challenges requirements and suggests better UX. A true senior engineer.',
-  },
-  {
-    name: 'Omar Hassan',
-    role: 'CTO, Health-Tech Company — Dubai',
-    text: 'From architecture decisions to store publishing, Muhammad Adil owned the entire mobile pipeline. Our crash-free rate is above 99.7% thanks to his engineering discipline.',
-  },
 ];
 
 export const faqs = [

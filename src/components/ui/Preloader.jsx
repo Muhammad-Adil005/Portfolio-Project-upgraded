@@ -2,11 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EASE_SOFT } from '../../utils/motion';
 
-/**
- * Short intro (~1.2s): a counter runs to 100 under the wordmark, then the
- * curtain lifts with a curved bottom edge. Theme-aware, skipped for
- * reduced-motion users.
- */
 export default function Preloader() {
   const reduce = useReducedMotion();
   const [done, setDone] = useState(reduce);
@@ -59,7 +54,7 @@ export default function Preloader() {
             </div>
             <div className="relative h-px w-40 overflow-hidden bg-fg/10">
               <div
-                className="absolute inset-y-0 left-0 bg-gradient-to-r from-brand-violet via-brand-fuchsia to-brand-orange"
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-brand-indigo via-brand-blue to-brand-sky"
                 style={{ width: `${count}%` }}
               />
             </div>

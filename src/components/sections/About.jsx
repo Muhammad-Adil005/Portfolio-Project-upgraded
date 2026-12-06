@@ -15,7 +15,6 @@ export default function About() {
       <Shapes variant="a" />
 
       <div className="container-tight relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* visual */}
         <motion.div variants={scaleIn()} initial="hidden" whileInView="show" viewport={viewport} className="order-2 lg:order-1">
           <Orbit
             avatar={personal.avatar}
@@ -25,7 +24,6 @@ export default function About() {
           />
         </motion.div>
 
-        {/* copy */}
         <div className="order-1 lg:order-2">
           <SectionHeading
             className="!mb-8"
@@ -69,9 +67,9 @@ export default function About() {
                   key={d.title}
                   variants={fadeUp(0, 16)}
                   title={d.text}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-fg/10 bg-surface py-1.5 pl-1.5 pr-4 text-sm font-medium text-fg shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-fuchsia/40 dark:shadow-none"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-fg/10 bg-surface py-1.5 pl-1.5 pr-4 text-sm font-medium text-fg shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue/40 dark:shadow-none"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-orange text-white transition-transform duration-500 group-hover:rotate-[360deg]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-indigo to-brand-sky text-white transition-transform duration-500 group-hover:rotate-[360deg]">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   {d.title}

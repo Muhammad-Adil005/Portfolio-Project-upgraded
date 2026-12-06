@@ -1,8 +1,6 @@
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { SiAppstore, SiGoogleplay } from 'react-icons/si';
 
-/** Small pieces shared by the project cards and the case-study view. */
-
 export function CategoryBadge({ project, className = '' }) {
   const personalProduct = project.category === 'personal';
   return (

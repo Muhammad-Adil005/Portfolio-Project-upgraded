@@ -1,11 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-/**
- * Buttons that lean toward the cursor. Subtle — 0.28 of the offset — so it reads
- * as responsiveness rather than as a gimmick. Disabled for reduced-motion users
- * and on touch devices (no pointer events fire there anyway).
- */
 export default function Magnetic({ children, strength = 0.28, className = '' }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();

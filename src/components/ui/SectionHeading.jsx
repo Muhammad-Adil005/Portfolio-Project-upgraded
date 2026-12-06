@@ -2,11 +2,6 @@ import { motion } from 'framer-motion';
 import SplitReveal from './SplitReveal';
 import { fadeUp, viewport } from '../../utils/motion';
 
-/**
- * Section heading: eyebrow pill, a masked word-by-word title reveal, subtitle.
- * `title` is an array of strings / { t, accent, muted } tokens. Every heading
- * on the site uses the same face, size scale and weight.
- */
 export default function SectionHeading({ eyebrow, title, subtitle, center = false, className = '' }) {
   const tokens = (Array.isArray(title) ? title : [title]).map((tk) => (typeof tk === 'string' ? { t: tk } : tk));
 

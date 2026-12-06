@@ -31,11 +31,10 @@ export default function Experience() {
         />
 
         <div ref={trackRef} className="relative mx-auto max-w-3xl">
-          {/* progress rail */}
           <div className="absolute left-[0.72rem] top-2 h-full w-px bg-fg/10 sm:left-4" aria-hidden="true">
             <motion.div
               style={{ scaleY: lineScale }}
-              className="h-full w-full origin-top bg-gradient-to-b from-brand-purple via-brand-fuchsia to-brand-orange"
+              className="h-full w-full origin-top bg-gradient-to-b from-brand-indigo via-brand-blue to-brand-sky"
             />
           </div>
 
@@ -51,22 +50,22 @@ export default function Experience() {
                 <span
                   className={`absolute -left-[2.5rem] top-3 flex h-7 w-7 items-center justify-center rounded-full ring-4 ring-canvas sm:-left-[3.05rem] sm:h-8 sm:w-8 ${
                     i === 0
-                      ? 'bg-gradient-to-br from-brand-purple to-brand-orange text-white shadow-[0_8px_22px_-8px_rgba(99,102,241,0.9)]'
+                      ? 'bg-gradient-to-br from-brand-indigo to-brand-sky text-white shadow-[0_8px_22px_-8px_rgba(99,102,241,0.9)]'
                       : 'border border-fg/10 bg-canvas text-fg/45'
                   }`}
                   aria-hidden="true"
                 >
                   {i === 0 && (
-                    <span className="absolute inset-0 rounded-full bg-brand-fuchsia/50 animate-ping [animation-duration:2.4s] motion-reduce:animate-none" />
+                    <span className="absolute inset-0 rounded-full bg-brand-blue/50 animate-ping [animation-duration:2.4s] motion-reduce:animate-none" />
                   )}
                   <FiBriefcase className="relative h-3.5 w-3.5" />
                 </span>
 
-                <div className="ring-conic card-light relative overflow-hidden p-6 hover:-translate-y-1 hover:shadow-lift-lg sm:p-7">
+                <div className="border-beam card relative overflow-hidden p-6 hover:-translate-y-1 hover:shadow-lift-lg sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="display text-[1.1rem] text-fg">{job.role}</h3>
                     {job.period && (
-                      <span className="rounded-full border border-brand-orange/25 bg-brand-orange/[0.07] px-3 py-1 text-[0.7rem] font-bold text-brand-orange">
+                      <span className="rounded-full border border-brand-sky/25 bg-brand-sky/[0.07] px-3 py-1 text-[0.7rem] font-bold text-brand-sky">
                         {job.period}
                       </span>
                     )}
@@ -86,7 +85,7 @@ export default function Experience() {
                         className="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-fg/70"
                       >
                         <span
-                          className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-brand-fuchsia"
+                          className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-brand-blue"
                           aria-hidden="true"
                         />
                         {point}
@@ -96,7 +95,7 @@ export default function Experience() {
 
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {job.tech.map((t) => (
-                      <li key={t} className="chip-light !py-1 !text-[0.7rem]">
+                      <li key={t} className="chip !py-1 !text-[0.7rem]">
                         {t}
                       </li>
                     ))}

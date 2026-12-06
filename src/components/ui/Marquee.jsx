@@ -1,9 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
-/**
- * Seamless infinite marquee. The track holds two identical copies of the
- * children and slides exactly -50%, so the loop has no visible seam.
- */
 export default function Marquee({
   children,
   speed = 34,

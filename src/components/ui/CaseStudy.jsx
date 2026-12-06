@@ -6,7 +6,6 @@ import { CategoryBadge, StoreLinks } from './ProjectBits';
 import SkillIcon from './SkillIcon';
 import { EASE_SOFT } from '../../utils/motion';
 
-/** Full-screen case study for one project. Closes on Esc, backdrop click or the close button. */
 export default function CaseStudy({ project, onClose }) {
   const closeRef = useRef(null);
   const panelRef = useRef(null);
@@ -67,7 +66,6 @@ export default function CaseStudy({ project, onClose }) {
         className="scrollbar-slim relative max-h-[92vh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-t-[1.75rem] border border-fg/10 bg-surface shadow-[0_50px_120px_-30px_rgb(var(--shadow)/0.6)] sm:rounded-[1.75rem]"
         style={{ '--accent': project.accent }}
       >
-        {/* header band */}
         <div
           className="relative overflow-hidden px-6 pb-8 pt-7 sm:px-10 sm:pt-10"
           style={{
@@ -125,7 +123,6 @@ export default function CaseStudy({ project, onClose }) {
           )}
         </div>
 
-        {/* gallery */}
         {project.shots && (
           <div className="border-y border-fg/[0.07] bg-sunk/70 py-6">
             <ul className="scrollbar-slim flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:px-10" aria-label={`${project.title} screenshots`}>
@@ -151,7 +148,6 @@ export default function CaseStudy({ project, onClose }) {
           </div>
         )}
 
-        {/* body */}
         <div className="grid gap-10 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
             <h4 className="eyebrow text-fg/40">Overview</h4>

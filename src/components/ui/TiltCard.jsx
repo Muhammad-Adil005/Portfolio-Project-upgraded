@@ -1,11 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-/**
- * 3D tilt + a light that tracks the cursor across the card surface.
- * The glare is a radial gradient positioned from the same pointer values,
- * so the tilt and the highlight always agree with each other.
- */
 export default function TiltCard({
   children,
   className = '',

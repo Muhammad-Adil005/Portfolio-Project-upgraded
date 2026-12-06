@@ -1,8 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-// Theme-aware colours are CSS variables (RGB triplets) defined in index.css for
-// :root (light) and .dark, so every utility — including opacity modifiers like
-// text-fg/60 — flips automatically when the theme changes.
+// Theme colours are RGB variables from index.css, so opacity modifiers work in both themes.
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
@@ -16,32 +14,17 @@ export default {
         surface: v('surface'),
         sunk: v('sunk'),
         fg: v('fg'),
-        ink: {
-          950: '#05040B',
-          900: '#0A0814',
-          850: '#0F0C1D',
-          800: '#15112A',
-          700: '#1E1838',
-        },
         brand: {
-          violet: '#4F46E5',
-          purple: '#6366F1',
-          fuchsia: '#3B82F6',
-          pink: '#60A5FA',
-          rose: '#38BDF8',
-          coral: '#38BDF8',
-          orange: '#0EA5E9',
-          amber: '#22D3EE',
+          indigo: '#4F46E5',
+          blue: '#3B82F6',
+          sky: '#0EA5E9',
+          'sky-light': '#38BDF8',
+          cyan: '#22D3EE',
         },
       },
-      // One typeface for the whole site — Geist, in different weights.
       fontFamily: {
         sans: ['Geist', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Geist', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        mono: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
-      },
-      letterSpacing: {
-        tightest: '-0.045em',
       },
       boxShadow: {
         lift: '0 24px 60px -28px rgb(var(--shadow) / 0.28)',

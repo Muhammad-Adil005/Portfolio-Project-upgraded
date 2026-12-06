@@ -2,10 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 
 const current = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
-/**
- * Light / dark theme, persisted in localStorage. index.html applies the saved
- * theme before first paint; this hook keeps React in sync and switches it.
- */
 export function useTheme() {
   const [theme, setTheme] = useState(current);
 
@@ -16,7 +12,6 @@ export function useTheme() {
     return () => obs.disconnect();
   }, []);
 
-  /** Switch theme. With an origin {x, y}, the new theme wipes in as a circle from that point. */
   const toggle = useCallback((origin) => {
     const next = current() === 'dark' ? 'light' : 'dark';
     const apply = () => {

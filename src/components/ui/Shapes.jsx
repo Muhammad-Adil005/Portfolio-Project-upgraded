@@ -1,13 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
-/**
- * Decorative geometric layer for a section: rings, dashed orbits, gradient
- * orbs, plus-signs, squares and dot clusters that float on their own and
- * drift at different speeds as the section scrolls past (parallax).
- * Purely visual: aria-hidden, pointer-events-none, works in both themes.
- */
-
 function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }) {
   const y = useTransform(progress, [0, 1], reduce ? [0, 0] : [speed, -speed]);
   const rotate = useTransform(progress, [0, 1], reduce ? [0, 0] : [-speed / 2, speed / 2]);
@@ -22,7 +15,7 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
   let inner = null;
   switch (type) {
     case 'ring':
-      inner = <div className="h-full w-full rounded-full border-[1.5px] border-brand-violet/30 dark:border-brand-violet/40" />;
+      inner = <div className="h-full w-full rounded-full border-[1.5px] border-brand-indigo/30 dark:border-brand-indigo/40" />;
       break;
     case 'ring-gradient':
       inner = (
@@ -40,11 +33,11 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
       break;
     case 'orb':
       inner = (
-        <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange opacity-90 shadow-[0_20px_60px_-15px_rgba(59,130,246,0.7)]" />
+        <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-indigo via-brand-blue to-brand-sky opacity-90 shadow-[0_20px_60px_-15px_rgba(59,130,246,0.7)]" />
       );
       break;
     case 'orb-soft':
-      inner = <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-fuchsia/25 to-brand-orange/25 blur-[2px]" />;
+      inner = <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-blue/25 to-brand-sky/25 blur-[2px]" />;
       break;
     case 'glass':
       inner = (
@@ -53,14 +46,14 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
       break;
     case 'plus':
       inner = (
-        <div className="relative h-full w-full animate-spin-slow text-brand-orange">
+        <div className="relative h-full w-full animate-spin-slow text-brand-sky">
           <span className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 rounded-full bg-current" />
           <span className="absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 rounded-full bg-current" />
         </div>
       );
       break;
     case 'square':
-      inner = <div className="h-full w-full rotate-12 rounded-xl border-[1.5px] border-brand-fuchsia/40 animate-spin-slower" />;
+      inner = <div className="h-full w-full rotate-12 rounded-xl border-[1.5px] border-brand-blue/40 animate-spin-slower" />;
       break;
     case 'dots':
       inner = (
@@ -74,8 +67,8 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
     case 'pulse':
       inner = (
         <div className="relative h-full w-full">
-          <span className="absolute inset-0 rounded-full border border-brand-fuchsia/40 animate-ping [animation-duration:3s]" />
-          <span className="absolute inset-[30%] rounded-full bg-gradient-to-br from-brand-violet to-brand-fuchsia" />
+          <span className="absolute inset-0 rounded-full border border-brand-blue/40 animate-ping [animation-duration:3s]" />
+          <span className="absolute inset-[30%] rounded-full bg-gradient-to-br from-brand-indigo to-brand-blue" />
         </div>
       );
       break;

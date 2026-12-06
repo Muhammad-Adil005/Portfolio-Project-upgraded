@@ -1,11 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '../../utils/theme';
 
-/**
- * Canvas dot grid that wakes up around the cursor: nearby dots grow, glow in
- * the brand gradient and are pushed gently away. Draws only while visible,
- * scales for retina, and is skipped for reduced-motion users.
- */
 export default function InteractiveGrid({ gap = 28, radius = 170, className = '' }) {
   const ref = useRef(null);
   const { theme } = useTheme();
@@ -39,7 +34,6 @@ export default function InteractiveGrid({ gap = 28, radius = 170, className = ''
     };
 
     const draw = () => {
-      // ease the light towards the pointer for a fluid trail
       mouse.x += (mouse.tx - mouse.x) * 0.14;
       mouse.y += (mouse.ty - mouse.y) * 0.14;
       ctx.clearRect(0, 0, w, h);
@@ -52,7 +46,6 @@ export default function InteractiveGrid({ gap = 28, radius = 170, className = ''
           const push = f * f * 9;
           const x = d.x + (dx / (dist || 1)) * push;
           const y = d.y + (dy / (dist || 1)) * push;
-          // violet → fuchsia → orange across the field of influence
           const hue = 245 - (d.x / w) * 50; // indigo → sky
           ctx.fillStyle = `hsla(${hue % 360}, 90%, ${dark ? 68 : 55}%, ${0.25 + f * 0.75})`;
           ctx.beginPath();

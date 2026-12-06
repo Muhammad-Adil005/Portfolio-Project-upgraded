@@ -16,9 +16,6 @@ const FILTERS = [
 
 const HASH_PREFIX = '#project/';
 
-/* ── Visuals ───────────────────────────────────────────────── */
-
-/** Three real screenshots fanned out in phone frames; they spread on hover. */
 function PhoneFan({ project }) {
   const [left, center, right] = project.shots;
   const phone =
@@ -46,7 +43,6 @@ function PhoneFan({ project }) {
   );
 }
 
-/** For private projects without public screenshots: a typographic "blueprint" built from the real feature list. */
 function Blueprint({ project }) {
   const modules = project.features.slice(0, 4);
   return (
@@ -89,8 +85,6 @@ function Blueprint({ project }) {
   );
 }
 
-/* ── Card ──────────────────────────────────────────────────── */
-
 const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = false }, ref) {
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -110,7 +104,6 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
       className={`spotlight-card group relative flex flex-col overflow-hidden ${wide ? "md:col-span-2 lg:grid lg:grid-cols-[1.2fr_1fr]" : ""} border-beam rounded-[1.75rem] border border-fg/[0.08] bg-surface shadow-lift transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-lift-lg dark:shadow-none`}
       style={{ '--accent': project.accent }}
     >
-      {/* visual */}
       <button
         type="button"
         onClick={() => onOpen(project.slug)}
@@ -129,7 +122,6 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
         </span>
       </button>
 
-      {/* body */}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-start gap-3.5">
           {project.icon ? (
@@ -158,7 +150,6 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
           </div>
         </div>
 
-
         {project.tech.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
             {project.tech.slice(0, 4).map((t) => (
@@ -170,7 +161,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
               </li>
             ))}
             {project.tech.length > 4 && (
-              <li className="rounded-full bg-gradient-to-r from-brand-violet/15 to-brand-orange/15 px-2.5 py-1 text-[0.7rem] font-semibold text-fg/70">
+              <li className="rounded-full bg-gradient-to-r from-brand-indigo/15 to-brand-sky/15 px-2.5 py-1 text-[0.7rem] font-semibold text-fg/70">
                 +{project.tech.length - 4}
               </li>
             )}
@@ -200,8 +191,6 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
     </motion.article>
   );
 });
-
-/* ── Section ───────────────────────────────────────────────── */
 
 export default function Projects() {
   const reduce = useReducedMotion();
@@ -254,11 +243,10 @@ export default function Projects() {
       id="projects"
       className="relative isolate overflow-hidden bg-canvas-alt py-24 sm:py-32"
     >
-      {/* ambient background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-brand-violet/[0.12] blur-[120px] dark:bg-brand-violet/20 animate-pulse-soft" />
-        <div className="absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-orange/[0.08] blur-[120px] dark:bg-brand-orange/[0.14] animate-pulse-soft [animation-delay:2s]" />
-        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
+        <div className="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-brand-indigo/[0.12] blur-[120px] dark:bg-brand-indigo/20 animate-pulse-soft" />
+        <div className="absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-sky/[0.08] blur-[120px] dark:bg-brand-sky/[0.14] animate-pulse-soft [animation-delay:2s]" />
+        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
       </div>
       <Shapes variant="c" className="-z-10" />
 
@@ -270,7 +258,6 @@ export default function Projects() {
             title={[{ t: 'Selected ' }, { t: 'work', accent: true }, '.']}
           />
 
-          {/* filter */}
           <motion.div
             variants={fadeUp(0.1)}
             initial="hidden"
@@ -325,7 +312,6 @@ export default function Projects() {
           </AnimatePresence>
         </motion.div>
 
-        {/* open source */}
         <div className="mt-24 sm:mt-28">
           <motion.div
             variants={stagger(0.08)}
@@ -347,7 +333,7 @@ export default function Projects() {
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-glass !px-5 !py-2.5 !text-xs self-start sm:self-auto"
+              className="btn-ghost !px-5 !py-2.5 !text-xs self-start sm:self-auto"
             >
               <FiGithub className="h-4 w-4" aria-hidden="true" /> All repositories
             </motion.a>
@@ -373,7 +359,7 @@ export default function Projects() {
                       <FiGithub className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <FiArrowUpRight
-                      className="h-4 w-4 text-fg/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-coral"
+                      className="h-4 w-4 text-fg/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-sky-light"
                       aria-hidden="true"
                     />
                   </div>

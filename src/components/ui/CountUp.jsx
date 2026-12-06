@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-/**
- * Counts a numeric stat up when it scrolls into view, preserving whatever
- * prefix/suffix the value carries ("4+", "20+", "99.7%").
- */
 function split(value) {
   const m = String(value).match(/^([^\d.]*)([\d.]+)(.*)$/);
   if (!m) return { prefix: '', num: null, suffix: String(value) };

@@ -1,12 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
-/**
- * Buttery inertial scrolling (Lenis). Native scroll position is still used,
- * so Framer Motion's scroll animations keep working. In-page anchor links are
- * routed through Lenis so they glide too. Off for reduced-motion users and
- * touch devices (which already have native momentum).
- */
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;

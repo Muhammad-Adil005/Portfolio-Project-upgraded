@@ -26,7 +26,6 @@ export default function Faq() {
           <Shapes variant="a" />
 
           <div className="relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-            {/* left rail */}
             <div>
               <SectionHeading
                 className="mb-8"
@@ -39,7 +38,7 @@ export default function Faq() {
                 initial="hidden"
                 whileInView="show"
                 viewport={viewport}
-                className="glass-dark rounded-2xl p-5"
+                className="card rounded-2xl p-5"
               >
                 <div className="flex items-center gap-3">
                   <img
@@ -48,7 +47,7 @@ export default function Faq() {
                     width="48"
                     height="48"
                     loading="lazy"
-                    className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-fuchsia/40"
+                    className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-blue/40"
                   />
                   <div>
                     <div className="display text-sm text-fg">Still have a question?</div>
@@ -63,7 +62,6 @@ export default function Faq() {
               </motion.div>
             </div>
 
-            {/* accordion */}
             <motion.ul
               variants={stagger(0.07)}
               initial="hidden"
@@ -79,7 +77,7 @@ export default function Faq() {
                     variants={fadeUp(0, 20)}
                     className={`overflow-hidden rounded-2xl border transition-colors duration-400 ${
                       isOpen
-                        ? 'border-brand-fuchsia/35 bg-fg/[0.075]'
+                        ? 'border-brand-blue/35 bg-fg/[0.075]'
                         : 'border-fg/[0.09] bg-fg/[0.035] hover:border-fg/20'
                     }`}
                   >
@@ -96,7 +94,7 @@ export default function Faq() {
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                           isOpen
-                            ? 'bg-gradient-to-br from-brand-purple to-brand-orange text-white'
+                            ? 'bg-gradient-to-br from-brand-indigo to-brand-sky text-white'
                             : 'border border-fg/15 text-fg/60'
                         }`}
                       >

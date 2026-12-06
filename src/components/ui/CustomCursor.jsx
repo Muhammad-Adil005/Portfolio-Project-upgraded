@@ -3,11 +3,6 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 
 const HOVER_SELECTOR = 'a, button, input, textarea, [role="button"], .cursor-hover';
 
-/**
- * Dot + trailing ring cursor drawn in white with mix-blend-difference, so it
- * inverts whatever is beneath it and stays visible in both themes. The ring
- * swells over interactive elements. Fine pointers only; off for reduced motion.
- */
 export default function CustomCursor() {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);

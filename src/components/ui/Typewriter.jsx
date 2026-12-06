@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
-/** Types each phrase, holds it, deletes it, then moves to the next. */
 export default function Typewriter({ words, className = '', typeMs = 55, holdMs = 1800 }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
