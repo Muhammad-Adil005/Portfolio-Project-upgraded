@@ -140,7 +140,7 @@ export default function Hero() {
               </a>
             </Magnetic>
             <Magnetic strength={0.2}>
-              <a href={personal.resumeUrl} download className="btn-ghost">
+              <a href={personal.resumeUrl} download="Muhammad_Adil_Senior_Flutter_Developer_CV.pdf" className="btn-ghost">
                 <FiDownload className="h-4 w-4" aria-hidden="true" /> Download CV
               </a>
             </Magnetic>
@@ -210,8 +210,8 @@ export default function Hero() {
               animate={reduce ? undefined : { rotate: 360 }}
               transition={{ duration: 50, ease: 'linear', repeat: Infinity }}
             >
-              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand-fuchsia shadow-[0_0_18px_4px_rgba(217,70,239,0.6)]" />
-              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-orange shadow-[0_0_16px_4px_rgba(249,115,22,0.6)]" />
+              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand-fuchsia shadow-[0_0_18px_4px_rgba(59,130,246,0.6)]" />
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brand-orange shadow-[0_0_16px_4px_rgba(14,165,233,0.6)]" />
             </motion.div>
 
             <motion.img

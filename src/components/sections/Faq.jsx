@@ -16,11 +16,11 @@ export default function Faq() {
         <div className="relative overflow-hidden rounded-[2rem] border border-fg/[0.08] bg-surface shadow-lift dark:shadow-none px-5 py-14 sm:rounded-[2.75rem] sm:px-10 sm:py-16 lg:px-14">
           <div
             aria-hidden="true"
-            className="absolute -left-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.18),transparent_65%)] blur-2xl"
+            className="absolute -left-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.18),transparent_65%)] blur-2xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-28 -right-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.14),transparent_65%)] blur-2xl"
+            className="absolute -bottom-28 -right-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.14),transparent_65%)] blur-2xl"
           />
           <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
           <Shapes variant="a" />

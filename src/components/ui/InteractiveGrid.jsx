@@ -53,7 +53,7 @@ export default function InteractiveGrid({ gap = 28, radius = 170, className = ''
           const x = d.x + (dx / (dist || 1)) * push;
           const y = d.y + (dy / (dist || 1)) * push;
           // violet → fuchsia → orange across the field of influence
-          const hue = 265 + (d.x / w) * 60;
+          const hue = 245 - (d.x / w) * 50; // indigo → sky
           ctx.fillStyle = `hsla(${hue % 360}, 90%, ${dark ? 68 : 55}%, ${0.25 + f * 0.75})`;
           ctx.beginPath();
           ctx.arc(x, y, 1.1 + f * 2.4, 0, Math.PI * 2);

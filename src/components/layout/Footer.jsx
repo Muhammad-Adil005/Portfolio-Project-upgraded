@@ -82,10 +82,10 @@ export default function Footer() {
         >
           <defs>
             <linearGradient id="footer-word" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#8B5CF6" />
-              <stop offset="42%" stopColor="#D946EF" />
-              <stop offset="78%" stopColor="#F43F5E" />
-              <stop offset="100%" stopColor="#F97316" />
+              <stop offset="0%" stopColor="#6366F1" />
+              <stop offset="42%" stopColor="#3B82F6" />
+              <stop offset="78%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#0EA5E9" />
             </linearGradient>
           </defs>
           <text

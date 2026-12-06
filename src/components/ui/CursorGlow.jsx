@@ -46,7 +46,7 @@ export default function CursorGlow({ targetId = 'home' }) {
       style={{ x: sx, y: sy, opacity: active ? 1 : 0 }}
       className="pointer-events-none absolute left-0 top-0 z-[1] hidden h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 md:block"
     >
-      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.22),rgba(217,70,239,0.09)_42%,transparent_70%)] blur-2xl" />
+      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22),rgba(59,130,246,0.09)_42%,transparent_70%)] blur-2xl" />
     </motion.div>
   );
 }

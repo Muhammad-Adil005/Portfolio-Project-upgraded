@@ -33,7 +33,7 @@ export default function Services() {
     <section id="services" className="section relative overflow-hidden bg-canvas-alt">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 -top-32 h-[34rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(139,92,246,0.22),transparent_70%)]"
+        className="absolute inset-x-0 -top-32 h-[34rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(99,102,241,0.22),transparent_70%)]"
       />
       <Shapes variant="b" />
 
@@ -79,9 +79,9 @@ export default function Services() {
                       <span className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-fg/30 animate-spin-slower motion-reduce:animate-none" />
                       <span className="absolute inset-2.5 rounded-full border border-brand-fuchsia/50 transition-transform duration-700 group-hover:scale-125 group-hover:opacity-0" />
                       <span className="absolute inset-0 animate-spin-slow motion-reduce:animate-none [animation-duration:6s]">
-                        <span className="absolute left-1/2 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-brand-orange shadow-[0_0_12px_#F97316]" />
+                        <span className="absolute left-1/2 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-brand-orange shadow-[0_0_12px_#0EA5E9]" />
                       </span>
-                      <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange text-white shadow-[0_14px_34px_-12px_rgba(217,70,239,0.9)] transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110">
+                      <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange text-white shadow-[0_14px_34px_-12px_rgba(59,130,246,0.9)] transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                     </span>

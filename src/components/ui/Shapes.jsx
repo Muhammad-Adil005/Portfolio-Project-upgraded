@@ -26,7 +26,7 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
       break;
     case 'ring-gradient':
       inner = (
-        <div className="h-full w-full rounded-full bg-[conic-gradient(from_0deg,#7C3AED,#D946EF,#F97316,#7C3AED)] p-[2px] opacity-70 animate-spin-slow">
+        <div className="h-full w-full rounded-full bg-[conic-gradient(from_0deg,#4F46E5,#3B82F6,#0EA5E9,#4F46E5)] p-[2px] opacity-70 animate-spin-slow">
           <div className="h-full w-full rounded-full bg-canvas" />
         </div>
       );
@@ -40,7 +40,7 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
       break;
     case 'orb':
       inner = (
-        <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange opacity-90 shadow-[0_20px_60px_-15px_rgba(217,70,239,0.7)]" />
+        <div className="h-full w-full rounded-full bg-gradient-to-br from-brand-violet via-brand-fuchsia to-brand-orange opacity-90 shadow-[0_20px_60px_-15px_rgba(59,130,246,0.7)]" />
       );
       break;
     case 'orb-soft':
@@ -84,8 +84,8 @@ function Shape({ type, className = '', speed = 60, progress, reduce, delay = 0 }
         <svg viewBox="0 0 100 100" className="h-full w-full">
           <defs>
             <linearGradient id="arcG" x1="0" x2="1">
-              <stop offset="0" stopColor="#7C3AED" />
-              <stop offset="1" stopColor="#F97316" />
+              <stop offset="0" stopColor="#4F46E5" />
+              <stop offset="1" stopColor="#0EA5E9" />
             </linearGradient>
           </defs>
           <path d="M5 95 A45 45 0 0 1 95 95" fill="none" stroke="url(#arcG)" strokeWidth="3" strokeLinecap="round" />

@@ -10,7 +10,7 @@ export default function Certifications() {
     <section id="certifications" className="section relative overflow-hidden bg-canvas-alt">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(ellipse_55%_100%_at_30%_0%,rgba(168,85,247,0.2),transparent_70%)]"
+        className="absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(ellipse_55%_100%_at_30%_0%,rgba(99,102,241,0.2),transparent_70%)]"
       />
       <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
 

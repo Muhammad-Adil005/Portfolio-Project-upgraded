@@ -18,7 +18,7 @@ export default function Experience() {
     <section id="experience" className="section relative overflow-hidden bg-canvas">
       <div
         aria-hidden="true"
-        className="absolute -right-40 top-1/4 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(236,72,153,0.10),transparent_68%)] blur-2xl"
+        className="absolute -right-40 top-1/4 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.10),transparent_68%)] blur-2xl"
       />
 
       <Shapes variant="b" />
@@ -51,7 +51,7 @@ export default function Experience() {
                 <span
                   className={`absolute -left-[2.5rem] top-3 flex h-7 w-7 items-center justify-center rounded-full ring-4 ring-canvas sm:-left-[3.05rem] sm:h-8 sm:w-8 ${
                     i === 0
-                      ? 'bg-gradient-to-br from-brand-purple to-brand-orange text-white shadow-[0_8px_22px_-8px_rgba(168,85,247,0.9)]'
+                      ? 'bg-gradient-to-br from-brand-purple to-brand-orange text-white shadow-[0_8px_22px_-8px_rgba(99,102,241,0.9)]'
                       : 'border border-fg/10 bg-canvas text-fg/45'
                   }`}
                   aria-hidden="true"

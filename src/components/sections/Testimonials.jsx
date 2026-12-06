@@ -18,7 +18,7 @@ export default function Testimonials() {
     <section id="testimonials" className="section relative overflow-hidden bg-white">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgba(249,115,22,0.10),transparent_70%)]"
+        className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgba(14,165,233,0.10),transparent_70%)]"
       />
 
       <div className="container-tight relative">
@@ -44,7 +44,7 @@ export default function Testimonials() {
         >
           {testimonials.map((t, i) => (
             <motion.div key={t.name} variants={fadeUp(0, 28)}>
-              <TiltCard max={5} glareColor="rgba(249,115,22,0.12)">
+              <TiltCard max={5} glareColor="rgba(14,165,233,0.12)">
                 <figure
                   className="ring-conic relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/70 p-7 shadow-lift transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift-lg"
                   style={{

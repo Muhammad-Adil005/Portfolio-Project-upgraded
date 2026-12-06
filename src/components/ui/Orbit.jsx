@@ -60,7 +60,7 @@ export default function Orbit({ avatar, name, inner, outer }) {
         <Ring items={inner} size={250} duration={28} reverse reduce={reduce} />
 
         {/* centre */}
-        <div className="absolute left-1/2 top-1/2 -ml-[4.5rem] -mt-[4.5rem] h-36 w-36 rounded-full bg-[conic-gradient(from_0deg,#7C3AED,#D946EF,#F97316,#7C3AED)] p-[3px] animate-spin-slow motion-reduce:animate-none">
+        <div className="absolute left-1/2 top-1/2 -ml-[4.5rem] -mt-[4.5rem] h-36 w-36 rounded-full bg-[conic-gradient(from_0deg,#4F46E5,#3B82F6,#0EA5E9,#4F46E5)] p-[3px] animate-spin-slow motion-reduce:animate-none">
           <div className="h-full w-full rounded-full bg-canvas p-1.5">
             <img
               src={avatar}

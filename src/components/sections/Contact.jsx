@@ -109,7 +109,7 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden bg-canvas-alt pb-14 pt-20 sm:pb-20 sm:pt-28">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(217,70,239,0.22),transparent_70%)]"
+        className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(59,130,246,0.22),transparent_70%)]"
       />
       <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
       <CursorGlow targetId="contact" />
@@ -180,7 +180,7 @@ export default function Contact() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(217,70,239,0.28),transparent_65%)] blur-2xl"
+              className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.28),transparent_65%)] blur-2xl"
             />
 
             <p className="hidden">

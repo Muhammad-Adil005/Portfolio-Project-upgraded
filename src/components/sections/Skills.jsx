@@ -48,7 +48,7 @@ export default function Skills() {
               >
                 {group.skills.map((skill) => (
                   <motion.li key={skill} variants={fadeUp(0, 10)}>
-                    <span className="chip-light hover:-translate-y-0.5 hover:border-brand-purple/45 hover:text-fg hover:shadow-[0_8px_22px_-10px_rgba(168,85,247,0.6)]">
+                    <span className="chip-light hover:-translate-y-0.5 hover:border-brand-purple/45 hover:text-fg hover:shadow-[0_8px_22px_-10px_rgba(99,102,241,0.6)]">
                       <SkillIcon name={skill} className="h-4 w-4" />
                       {skill}
                     </span>
