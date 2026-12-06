@@ -130,8 +130,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.p variants={fadeUp()} className="mt-5 max-w-xl text-[1rem] leading-relaxed text-fg/60 sm:text-lg">
-            {personal.tagline} With <strong className="font-semibold text-fg">{personal.yearsOfExperience} years</strong> shipping for
-            clients across the Gulf, Europe and North America.
+            {personal.tagline}
           </motion.p>
 
           <motion.div variants={fadeUp()} className="mt-9 flex flex-wrap items-center gap-3">

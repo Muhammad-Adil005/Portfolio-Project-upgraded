@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiArrowUpRight, FiPlus } from 'react-icons/fi';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import Magnetic from '../ui/Magnetic';
 import { faqs, personal } from '../../data/portfolio';
 import { fadeUp, stagger, viewport } from '../../utils/motion';
 
 export default function Faq() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
 
   return (
     <section id="faq" className="relative bg-canvas py-16 sm:py-24">
@@ -22,19 +23,15 @@ export default function Faq() {
             className="absolute -bottom-28 -right-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.14),transparent_65%)] blur-2xl"
           />
           <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
+          <Shapes variant="a" />
 
           <div className="relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
             {/* left rail */}
             <div>
               <SectionHeading
                 className="mb-8"
-                eyebrow="Frequently Asked"
-                title={[
-                  { t: 'Answers before you ' },
-                  { t: 'even ask', accent: true },
-                  '.',
-                ]}
-                subtitle="The things clients usually want to know before the first call."
+                eyebrow="FAQ"
+                title={[{ t: 'Quick ' }, { t: 'answers', accent: true }, '.']}
               />
 
               <motion.div

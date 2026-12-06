@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import SkillIcon from '../ui/SkillIcon';
 import { skillGroups } from '../../data/portfolio';
@@ -9,15 +10,13 @@ export default function Skills() {
     <section id="skills" className="section relative overflow-hidden bg-canvas">
       <div className="bg-dots-light absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
 
+      <Shapes variant="c" />
+
       <div className="container-tight relative">
         <SectionHeading
-          eyebrow="Technical Skills"
-          title={[
-            { t: 'The toolbox behind ' },
-            { t: 'every release', accent: true },
-            { t: ' I put my name on.', muted: true },
-          ]}
-          subtitle="Battle-tested technologies I reach for daily to ship reliable, scalable mobile experiences."
+          eyebrow="Skills"
+          center
+          title={[{ t: 'My ' }, { t: 'toolbox', accent: true }]}
         />
 
         <motion.div

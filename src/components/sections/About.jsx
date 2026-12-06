@@ -1,131 +1,84 @@
 import { motion } from 'framer-motion';
-import { FiAward, FiCheck, FiLayers, FiPackage } from 'react-icons/fi';
+import { FiAward, FiLayers, FiPackage } from 'react-icons/fi';
 import SectionHeading from '../ui/SectionHeading';
-import Reveal from '../ui/Reveal';
 import CountUp from '../ui/CountUp';
-import TiltCard from '../ui/TiltCard';
+import Orbit from '../ui/Orbit';
+import Shapes from '../ui/Shapes';
 import { about, personal } from '../../data/portfolio';
-import { fadeUp, stagger, viewport } from '../../utils/motion';
+import { fadeUp, scaleIn, stagger, viewport } from '../../utils/motion';
 
 const diffIcons = [FiAward, FiLayers, FiPackage];
 
 export default function About() {
   return (
     <section id="about" className="section relative overflow-hidden bg-canvas">
-      <div
-        aria-hidden="true"
-        className="absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.10),transparent_68%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -right-32 bottom-10 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.10),transparent_68%)] blur-2xl"
-      />
+      <Shapes variant="a" />
 
-      <div className="container-tight relative">
-        <SectionHeading
-          eyebrow="About Me"
-          title={[
-            { t: 'Engineering apps that ', muted: false },
-            { t: 'ship, scale', accent: true },
-            ' & ', { t: 'delight', accent: true },
-            { t: ' — not just screens that compile.', muted: true },
-          ]}
-          subtitle="A senior engineer's mindset applied to every line of code, every release, every user."
-        />
+      <div className="container-tight relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* visual */}
+        <motion.div variants={scaleIn()} initial="hidden" whileInView="show" viewport={viewport} className="order-2 lg:order-1">
+          <Orbit
+            avatar={personal.avatar}
+            name={personal.name}
+            inner={['Flutter', 'Dart', 'Firebase']}
+            outer={['React JS', 'Node.js', 'PostgreSQL', 'AI Agents', 'Google Maps', 'CI/CD']}
+          />
+        </motion.div>
 
-        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* Narrative */}
-          <motion.div variants={stagger(0.12)} initial="hidden" whileInView="show" viewport={viewport}>
-            {about.summary.map((para, i) => (
-              <motion.p
-                key={i}
-                variants={fadeUp()}
-                className="mb-5 text-[1.02rem] leading-relaxed text-fg/70"
-              >
-                {para}
-              </motion.p>
-            ))}
+        {/* copy */}
+        <div className="order-1 lg:order-2">
+          <SectionHeading
+            className="!mb-8"
+            eyebrow="About Me"
+            title={[{ t: 'Apps that ' }, { t: 'ship, scale', accent: true }, ' & ', { t: 'delight', accent: true }, '.']}
+            subtitle={`${personal.yearsOfExperience} years building Android, iOS and web products for clients across the Gulf, Europe and North America.`}
+          />
 
-            <motion.ul variants={stagger(0.08)} className="mt-8 space-y-3.5">
-              {about.highlights.map((h) => (
-                <motion.li key={h} variants={fadeUp(0, 20)} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-purple to-brand-orange">
-                    <FiCheck className="h-3 w-3 text-white" aria-hidden="true" />
-                  </span>
-                  <span className="text-[0.95rem] leading-relaxed text-fg/70">{h}</span>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            {/* Signature card */}
-            <Reveal delay={0.15} className="mt-10">
-              <div className="flex items-center gap-4 rounded-2xl border border-fg/10 bg-canvas p-4 shadow-lift">
-                <img
-                  src={personal.avatar}
-                  alt={personal.name}
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  className="h-14 w-14 rounded-full object-cover ring-2 ring-brand-fuchsia/30"
-                />
-                <div>
-                  <div className="display text-[0.98rem] text-fg">{personal.name}</div>
-                  <div className="text-xs text-fg/55">
-                    {personal.role} · {personal.location}
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </motion.div>
-
-          {/* Bento */}
           <motion.div
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="show"
             viewport={viewport}
-            className="flex flex-col gap-5"
+            className="grid grid-cols-3 gap-3"
           >
-            {/* metric tiles */}
-            <div className="grid grid-cols-3 gap-3.5">
-              {about.metrics.map((m) => (
-                <motion.div
-                  key={m.label}
-                  variants={fadeUp(0, 22)}
-                  className="card-soft group p-4 text-center hover:-translate-y-1 hover:shadow-lift-lg sm:p-5"
-                >
-                  <div className="display text-xl text-fg sm:text-2xl">
-                    <CountUp value={m.value} />
-                  </div>
-                  <div className="mt-1 text-[0.66rem] font-bold uppercase tracking-wider text-fg/55">
-                    {m.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            {about.metrics.map((m) => (
+              <motion.div
+                key={m.label}
+                variants={fadeUp(0, 22)}
+                className="border-beam group rounded-2xl bg-surface px-2 py-4 text-center shadow-lift transition-transform duration-500 hover:-translate-y-1.5 dark:shadow-none sm:p-5"
+              >
+                <div className="display text-gradient text-xl sm:text-3xl">
+                  <CountUp value={m.value} />
+                </div>
+                <div className="mt-1 text-[0.62rem] font-semibold uppercase tracking-wider text-fg/50">{m.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
 
-            {/* differentiators */}
+          <motion.ul
+            variants={stagger(0.08)}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewport}
+            className="mt-6 flex flex-wrap gap-2.5"
+          >
             {about.differentiators.map((d, i) => {
               const Icon = diffIcons[i % diffIcons.length];
               return (
-                <motion.div key={d.title} variants={fadeUp(0, 24)}>
-                  <TiltCard max={5} glareColor="rgba(168,85,247,0.14)">
-                    <div className="ring-conic card-light relative overflow-hidden p-6 hover:-translate-y-1 hover:shadow-lift-lg">
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-purple to-brand-orange text-white shadow-[0_10px_26px_-10px_rgba(168,85,247,0.9)]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <h3 className="display text-[1.02rem] text-fg">{d.title}</h3>
-                          <p className="mt-1.5 text-sm leading-relaxed text-fg/55">{d.text}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </TiltCard>
-                </motion.div>
+                <motion.li
+                  key={d.title}
+                  variants={fadeUp(0, 16)}
+                  title={d.text}
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-fg/10 bg-surface py-1.5 pl-1.5 pr-4 text-sm font-medium text-fg shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-fuchsia/40 dark:shadow-none"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-orange text-white transition-transform duration-500 group-hover:rotate-[360deg]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {d.title}
+                </motion.li>
               );
             })}
-          </motion.div>
+          </motion.ul>
         </div>
       </div>
     </section>

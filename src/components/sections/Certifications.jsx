@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiAward } from 'react-icons/fi';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import { certifications } from '../../data/portfolio';
 import { fadeUp, stagger, viewport } from '../../utils/motion';
@@ -13,15 +14,13 @@ export default function Certifications() {
       />
       <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
 
+      <Shapes variant="a" />
+
       <div className="container-tight relative">
         <SectionHeading
           eyebrow="Certifications"
-          title={[
-            { t: 'Continuous learning, ' },
-            { t: 'certified', accent: true },
-            { t: ' — and put to work.', muted: true },
-          ]}
-          subtitle="I invest in staying sharp. These courses and certifications back the day-to-day expertise."
+          center
+          title={[{ t: 'Always ' }, { t: 'learning', accent: true }]}
         />
 
         <motion.div

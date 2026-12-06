@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { FiBriefcase, FiMapPin } from 'react-icons/fi';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import { experience, personal } from '../../data/portfolio';
 import { fadeUp, stagger, viewport } from '../../utils/motion';
@@ -20,15 +21,13 @@ export default function Experience() {
         className="absolute -right-40 top-1/4 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(236,72,153,0.10),transparent_68%)] blur-2xl"
       />
 
+      <Shapes variant="b" />
+
       <div className="container-tight relative">
         <SectionHeading
           eyebrow="Experience"
-          title={[
-            { t: `${personal.yearsOfExperience} years of ` },
-            { t: 'consistent growth', accent: true },
-            { t: ' — from first production app to ' }, { t: 'leading Flutter teams', accent: true },
-            '.',
-          ]}
+          center
+          title={[{ t: `${personal.yearsOfExperience} years of ` }, { t: 'growth', accent: true }]}
         />
 
         <div ref={trackRef} className="relative mx-auto max-w-3xl">
@@ -57,7 +56,10 @@ export default function Experience() {
                   }`}
                   aria-hidden="true"
                 >
-                  <FiBriefcase className="h-3.5 w-3.5" />
+                  {i === 0 && (
+                    <span className="absolute inset-0 rounded-full bg-brand-fuchsia/50 animate-ping [animation-duration:2.4s] motion-reduce:animate-none" />
+                  )}
+                  <FiBriefcase className="relative h-3.5 w-3.5" />
                 </span>
 
                 <div className="ring-conic card-light relative overflow-hidden p-6 hover:-translate-y-1 hover:shadow-lift-lg sm:p-7">
@@ -78,7 +80,7 @@ export default function Experience() {
                   </p>
 
                   <ul className="mt-4 space-y-2">
-                    {job.points.map((point) => (
+                    {job.points.slice(0, 2).map((point) => (
                       <li
                         key={point}
                         className="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-fg/70"

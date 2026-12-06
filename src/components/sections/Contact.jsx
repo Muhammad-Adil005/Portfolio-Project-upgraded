@@ -12,6 +12,7 @@ import {
   FiSend,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import Magnetic from '../ui/Magnetic';
 import CursorGlow from '../ui/CursorGlow';
@@ -112,17 +113,14 @@ export default function Contact() {
       />
       <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
       <CursorGlow targetId="contact" />
+      <Shapes variant="c" />
 
       <div className="container-tight relative">
         <SectionHeading
           center
           eyebrow="Contact"
-          title={[
-            { t: "Let's build something " },
-            { t: 'great together', accent: true },
-            '.',
-          ]}
-          subtitle={`Have a project in mind or a role to fill? ${personal.responseTime}.`}
+          title={[{ t: "Let's " }, { t: 'talk', accent: true }, '.']}
+          subtitle={`${personal.responseTime}.`}
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">

@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiGithub, FiLock, FiMaximize2 } from 'react-icons/fi';
+import Shapes from '../ui/Shapes';
 import SectionHeading from '../ui/SectionHeading';
 import CaseStudy from '../ui/CaseStudy';
 import { CategoryBadge, StoreLinks } from '../ui/ProjectBits';
@@ -157,15 +158,10 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
           </div>
         </div>
 
-        {project.client && (
-          <p className="eyebrow mt-4 !text-[0.62rem] text-fg/35">{project.client}</p>
-        )}
-
-        <p className="mt-3 text-[0.92rem] leading-relaxed text-fg/60">{project.summary}</p>
 
         {project.tech.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
-            {project.tech.map((t) => (
+            {project.tech.slice(0, 4).map((t) => (
               <li
                 key={t}
                 className="rounded-full border border-fg/10 bg-fg/[0.03] px-2.5 py-1 text-[0.7rem] font-medium text-fg/65"
@@ -173,6 +169,11 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
                 {t}
               </li>
             ))}
+            {project.tech.length > 4 && (
+              <li className="rounded-full bg-gradient-to-r from-brand-violet/15 to-brand-orange/15 px-2.5 py-1 text-[0.7rem] font-semibold text-fg/70">
+                +{project.tech.length - 4}
+              </li>
+            )}
           </ul>
         )}
 
@@ -259,18 +260,14 @@ export default function Projects() {
         <div className="absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand-orange/[0.08] blur-[120px] dark:bg-brand-orange/[0.14] animate-pulse-soft [animation-delay:2s]" />
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
       </div>
+      <Shapes variant="c" className="-z-10" />
 
       <div className="container-tight">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             className="!mb-0"
-            eyebrow="Selected Work"
-            title={[
-              { t: 'Products I’ve ' },
-              { t: 'designed, built', accent: true },
-              { t: ' and shipped.', muted: true },
-            ]}
-            subtitle="My own apps on Google Play, and production platforms I’ve built for logistics, healthcare, sports and retail clients."
+            eyebrow="Projects"
+            title={[{ t: 'Selected ' }, { t: 'work', accent: true }, '.']}
           />
 
           {/* filter */}
@@ -382,7 +379,6 @@ export default function Projects() {
                   </div>
                   <h4 className="display mt-4 text-[1.1rem] text-fg">{r.title}</h4>
                   <p className="eyebrow mt-1 !text-[0.6rem] text-fg/35">{r.kicker}</p>
-                  <p className="mt-3 text-[0.85rem] leading-relaxed text-fg/55">{r.description}</p>
                   <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
                     {r.tech.map((t) => (
                       <li key={t} className="text-[0.7rem] font-medium text-fg/40">

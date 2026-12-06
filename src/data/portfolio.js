@@ -13,7 +13,7 @@ export const personal = {
   typed: ['Full-Stack Developer', 'Software Engineer', 'Android & iOS Engineer', 'AI Integrations · LLM · RAG'],
   roleLine1: 'Senior Flutter',
   roleLine2: 'Developer',
-  tagline: 'I build production-grade Android, iOS and web products — from Flutter apps to the Node.js, PostgreSQL and AI services behind them.',
+  tagline: 'Android, iOS & web products — from Flutter apps to the Node.js and AI services behind them.',
   yearsOfExperience: '5+',
   location: 'Pakistan · Open to Gulf & Remote',
   email: 'muhammadadil102030@gmail.com',
