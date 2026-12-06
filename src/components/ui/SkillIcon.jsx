@@ -38,7 +38,8 @@ import {
   FiPenTool,
   FiZap,
 } from 'react-icons/fi';
-import { SiGooglemaps, SiJira } from 'react-icons/si';
+import { SiGooglemaps, SiJira, SiPostgresql, SiSqlite, SiGoogle } from 'react-icons/si';
+import { FiMessageSquare, FiSearch, FiLink, FiCommand, FiSmartphone } from 'react-icons/fi';
 
 const ICONS = {
   Flutter: { Icon: SiFlutter, color: '#38BDF8' },
@@ -81,6 +82,18 @@ const ICONS = {
   'AI Tools': { Icon: FiCpu, color: '#A78BFA' },
   AI: { Icon: FiCpu, color: '#A78BFA' },
   Android: { Icon: SiAndroid, color: '#3DDC84' },
+  React: { Icon: SiReact, color: '#61DAFB' },
+  BLoC: { Icon: FiLayers, color: '#38BDF8' },
+  Riverpod: { Icon: FiGitBranch, color: '#22D3EE' },
+  PostgreSQL: { Icon: SiPostgresql, color: '#4169E1' },
+  SQLite: { Icon: SiSqlite, color: '#0EA5E9' },
+  'LLM APIs': { Icon: FiMessageSquare, color: '#A78BFA' },
+  RAG: { Icon: FiSearch, color: '#C084FC' },
+  'AI Agents': { Icon: FiCommand, color: '#E879F9' },
+  'ML Kit': { Icon: SiGoogle, color: '#4285F4' },
+  'Google Maps API': { Icon: SiGooglemaps, color: '#4285F4' },
+  'Third-Party Integrations': { Icon: FiLink, color: '#34D399' },
+  'Responsive Web Development': { Icon: FiSmartphone, color: '#F472B6' },
   iOS: { Icon: SiIos, color: '#E5E5E7' },
 };
 

@@ -67,6 +67,15 @@ export default function Contact() {
     e.preventDefault();
     if (e.target['bot-field'].value) return; // honeypot tripped — silently drop
 
+    // No Web3Forms key configured yet: hand the message to Gmail compose so it
+    // still reaches the inbox instead of failing silently.
+    if (!personal.web3formsAccessKey || personal.web3formsAccessKey.startsWith('YOUR_')) {
+      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+      window.open(`${gmailComposeUrl(personal.email)}&su=${subject}&body=${body}`, '_blank', 'noopener');
+      return;
+    }
+
     setStatus('sending');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {

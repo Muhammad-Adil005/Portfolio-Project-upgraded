@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowRight, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { SiGoogleplay } from 'react-icons/si';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { marqueeTech, personal, stats } from '../../data/portfolio';
+import { marqueeTech, personal, projects, stats } from '../../data/portfolio';
+import Typewriter from '../ui/Typewriter';
 import { EASE_SOFT, fadeUp, stagger, wordIn } from '../../utils/motion';
 import Beams from '../ui/Beams';
 import CursorGlow from '../ui/CursorGlow';
@@ -91,15 +93,20 @@ export default function Hero() {
             </span>
           </h1>
 
+          <motion.p variants={fadeUp()} className="mt-5 font-mono text-sm text-white/70 sm:text-base">
+            <span className="text-brand-coral">~/</span>{' '}
+            <Typewriter words={personal.typed} className="text-white" />
+          </motion.p>
+
           <motion.p
             variants={fadeUp()}
-            className="mt-7 max-w-xl text-[0.98rem] leading-relaxed text-white/55 sm:text-lg"
+            className="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-white/55 sm:text-lg"
           >
             {personal.tagline} With{' '}
             <strong className="font-bold text-white">
-              {personal.yearsOfExperience} years shipping Flutter apps
+              {personal.yearsOfExperience} years
             </strong>{' '}
-            for clients across the Gulf, Europe and North America.
+            shipping for clients across the Gulf, Europe and North America.
           </motion.p>
 
           <motion.div variants={fadeUp()} className="mt-9 flex flex-wrap items-center gap-3">
@@ -130,13 +137,36 @@ export default function Hero() {
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="glass-dark flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-brand-fuchsia/50 hover:text-white"
                 >
                   <Icon className="h-[1.05rem] w-[1.05rem]" />
                 </a>
               ))}
+            </div>
+          </motion.div>
+
+          {/* apps live on the stores — real listings only */}
+          <motion.div variants={fadeUp()} className="mt-6 flex flex-wrap items-center gap-4">
+            <span className="eyebrow !text-[0.62rem] text-white/30">Live on the stores</span>
+            <span className="h-px w-8 bg-white/15" />
+            <div className="flex -space-x-2">
+              {projects
+                .filter((p) => p.icon && (p.links.play || p.links.appstore))
+                .map((p) => (
+                  <a
+                    key={p.slug}
+                    href={p.links.play || p.links.appstore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`${p.title} on ${p.links.play ? 'Google Play' : 'the App Store'}`}
+                    aria-label={`${p.title} on ${p.links.play ? 'Google Play' : 'the App Store'}`}
+                    className="relative rounded-xl ring-2 ring-ink-950 transition-transform duration-300 hover:z-10 hover:-translate-y-1 hover:scale-110"
+                  >
+                    <img src={p.icon} alt="" width="40" height="40" className="h-10 w-10 rounded-xl" />
+                  </a>
+                ))}
             </div>
           </motion.div>
         </motion.div>
@@ -184,10 +214,10 @@ export default function Hero() {
 
             <FloatingBadge className="-left-4 top-[27%] hidden animate-float-delayed sm:block lg:-left-14" delay={1.15}>
               <div className="flex items-center gap-2.5">
-                <SkillIcon name="React Native" className="h-6 w-6" />
+                <SkillIcon name="React JS" className="h-6 w-6" />
                 <div>
-                  <div className="text-[0.82rem] font-bold text-white">React Native</div>
-                  <div className="text-[0.62rem] text-white/45">Cross-platform apps</div>
+                  <div className="text-[0.82rem] font-bold text-white">React Dashboards</div>
+                  <div className="text-[0.62rem] text-white/45">Admin & analytics web</div>
                 </div>
               </div>
             </FloatingBadge>
@@ -218,17 +248,17 @@ export default function Hero() {
                 <SkillIcon name="AI" className="h-6 w-6" />
                 <div>
                   <div className="text-[0.82rem] font-bold text-white">AI Integration</div>
-                  <div className="text-[0.62rem] text-white/45">OpenAI · Automation</div>
+                  <div className="text-[0.62rem] text-white/45">LLM APIs · RAG · Agents</div>
                 </div>
               </div>
             </FloatingBadge>
 
             <FloatingBadge className="-right-3 top-[25%] hidden animate-float sm:block lg:-right-6" delay={1.25}>
               <div className="flex items-center gap-2.5">
-                <span className="text-lg" aria-hidden="true">⭐</span>
+                <SiGoogleplay className="h-5 w-5 text-emerald-400" aria-hidden="true" />
                 <div>
-                  <div className="text-[0.82rem] font-bold text-white">4.9 Rating</div>
-                  <div className="text-[0.62rem] text-white/45">Average across stores</div>
+                  <div className="text-[0.82rem] font-bold text-white">Own apps live</div>
+                  <div className="text-[0.62rem] text-white/45">Gradify · Listiva</div>
                 </div>
               </div>
             </FloatingBadge>
@@ -238,7 +268,7 @@ export default function Hero() {
                 <SkillIcon name="Node.js" className="h-6 w-6" />
                 <div>
                   <div className="text-[0.82rem] font-bold text-white">Node.js Backend</div>
-                  <div className="text-[0.62rem] text-white/45">Express · REST APIs</div>
+                  <div className="text-[0.62rem] text-white/45">Express · PostgreSQL</div>
                 </div>
               </div>
             </FloatingBadge>

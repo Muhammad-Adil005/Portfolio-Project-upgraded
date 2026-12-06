@@ -30,6 +30,7 @@ export default {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Sora', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         serif: ['Instrument Serif', 'Georgia', 'Times New Roman', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       letterSpacing: {
         tightest: '-0.045em',

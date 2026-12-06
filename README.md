@@ -16,7 +16,9 @@ Violet · fuchsia · coral gradient system, Sora display type with Instrument Se
 - Seamless infinite marquees (tech strip, project band)
 - Magnetic buttons that lean toward the cursor
 - 3D tilt cards with a cursor-tracked glare
-- Sticky, stacking project cards that recede as the next slides over
+- Filterable project grid with animated layout, phone-mockup screenshot fans and cursor-following spotlight
+- Case-study dialogs with staggered gallery reveal (Esc / backdrop to close, focus trapped)
+- Typewriter role line in the hero
 - Scroll-driven gradient rail on the experience timeline
 - Sliding active indicator in the nav, animated FAQ accordion
 - Scroll progress bar, footer wordmark that rises into place
@@ -48,7 +50,10 @@ Also:
 - **Resume:** drop your PDF at `public/resume.pdf` (the Download Resume button points to `/resume.pdf`)
 - **Photo:** `public/adil-portrait.webp` is the background-removed hero cutout, `public/adil-avatar.webp` the square version. Replace both to change the photo.
 - **SEO:** update the `<title>` / meta descriptions in `index.html`
-- **Project links:** set each project's `demo` / `github` URLs in the data file
+- **Projects:** each entry in `projects` has a `category` (`personal` / `client`), real `links` (`play`, `appstore`, `github`, `live` — omit any that don't exist and its button disappears), optional `shots` + `icon` in `public/projects/`, and an `access` note for private work. Every card opens a case study, deep-linkable at `/#project/<slug>`.
+- **Open source:** `openSource` lists the public GitHub repos shown under the project grid.
+- **Testimonials:** the section is hidden in `src/App.jsx` until real client quotes replace the placeholders.
+- **Contact form:** add a free Web3Forms key to `web3formsAccessKey`; until then the form opens a pre-filled Gmail draft.
 
 ## 📁 Structure
 
