@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiGithub, FiLock, FiMaximize2 } from 'react-icons/fi';
 import Shapes from '../ui/Shapes';
+import LogisticsVisual from '../ui/LogisticsVisual';
 import SectionHeading from '../ui/SectionHeading';
 import CaseStudy from '../ui/CaseStudy';
 import { CategoryBadge, StoreLinks } from '../ui/ProjectBits';
@@ -58,14 +59,34 @@ function Blueprint({ project }) {
           WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent)',
         }}
       />
-      <span
-        aria-hidden="true"
-        className="display relative select-none text-[5.5rem] leading-none text-fg/90 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 sm:text-[6.5rem]"
-        style={{ textShadow: `0 10px 60px ${project.accent}` }}
-      >
-        {project.monogram}
-      </span>
-      {modules.length > 0 && (
+      {project.illustration ? (
+        <img
+          src={project.illustration}
+          alt=""
+          loading="lazy"
+          className="relative w-[78%] max-w-[26rem] animate-float object-contain transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 motion-reduce:animate-none"
+          style={{ filter: `drop-shadow(0 24px 40px ${project.accent}55)` }}
+        />
+      ) : project.icon ? (
+        <img
+          src={project.icon}
+          alt=""
+          loading="lazy"
+          width="128"
+          height="128"
+          className="relative h-28 w-28 rounded-[1.75rem] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-3 group-hover:scale-110 sm:h-32 sm:w-32"
+          style={{ boxShadow: `0 24px 70px -12px ${project.accent}` }}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="display relative select-none text-[5.5rem] leading-none text-fg/90 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 sm:text-[6.5rem]"
+          style={{ textShadow: `0 10px 60px ${project.accent}` }}
+        >
+          {project.monogram}
+        </span>
+      )}
+      {!project.illustration && modules.length > 0 && (
         <ul aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
           {modules.map((m, i) => {
             const pos = ['left-[6%] top-[14%]', 'right-[6%] top-[22%]', 'left-[8%] bottom-[16%]', 'right-[7%] bottom-[12%]'][i];
@@ -113,7 +134,13 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, wide = fa
           backgroundImage: `radial-gradient(120% 90% at 50% 0%, ${project.accent}40, transparent 62%), radial-gradient(80% 80% at 100% 100%, ${project.accent2}2a, transparent 60%), linear-gradient(180deg, rgb(var(--sunk)), rgb(var(--sunk)))`,
         }}
       >
-        {project.shots ? <PhoneFan project={project} /> : <Blueprint project={project} />}
+        {project.shots ? (
+          <PhoneFan project={project} />
+        ) : project.visual === 'logistics' ? (
+          <LogisticsVisual project={project} />
+        ) : (
+          <Blueprint project={project} />
+        )}
         <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-fg/10 bg-surface/80 text-fg/80 opacity-0 backdrop-blur-md transition-all duration-500 group-hover:opacity-100">
           <FiMaximize2 className="h-4 w-4" aria-hidden="true" />
         </span>

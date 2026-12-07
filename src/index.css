@@ -307,3 +307,9 @@
     opacity: 0;
   }
 }
+
+@keyframes pxbar {
+  50% {
+    transform: scaleY(0.55);
+  }
+}
